@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原料接收标准查询 · 嘉吉动物营养</title>
+<style>
+:root{
+  --ink:#1b1a17;
+  --ink2:#4b4a43;
+  --ink3:#83816f;
+  --paper:#f5f3ec;
+  --card:#ffffff;
+  --line:#e5e0d3;
+  --line2:#efeade;
+  --green:#14532d;
+  --green2:#1f7a44;
+  --green-soft:#eaf2ea;
+  --green-line:#cfe3d3;
+  --amber:#a85c0a;
+  --amber-soft:#fdf2e2;
+  --amber-line:#f2dcbc;
+  --red:#a8321f;
+  --red-soft:#fbeae6;
+  --red-line:#f0d2ca;
+  --shadow:0 1px 2px rgba(30,28,20,.04), 0 10px 26px -14px rgba(30,28,20,.22);
+  --r:14px;
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);line-height:1.6;
+  background:radial-gradient(1200px 520px at 50% -240px,#fdfcf7 0%,rgba(253,252,247,0) 70%),var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--green2);outline-offset:2px;border-radius:6px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(245,243,236,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:14px;letter-spacing:.01em;color:var(--ink)}
+.brand-mark{width:27px;height:27px;border-radius:8px;background:var(--green);display:grid;place-items:center;flex:none}
+.brand-mark svg{width:16px;height:16px;display:block}
+.topmeta{margin-left:auto;font-size:12px;color:var(--ink3);display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.topmeta b{color:var(--ink2);font-weight:650}
+
+/* ---------- 首屏 ---------- */
+.hero{max-width:1180px;margin:0 auto;padding:46px 24px 6px;position:relative}
+.hero::after{content:"";position:absolute;right:-60px;top:-40px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(31,122,68,.075),rgba(31,122,68,0) 62%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.14em;color:var(--green);background:var(--green-soft);border:1px solid var(--green-line);border-radius:999px;padding:4px 11px;margin-bottom:16px;font-weight:600}
+.hero h1{margin:0 0 10px;font-size:clamp(27px,4.1vw,40px);line-height:1.16;letter-spacing:-.015em;font-weight:750}
+.hero .lede{margin:0 0 24px;color:var(--ink2);font-size:14.5px;max-width:54ch}
+.hero .lede em{font-style:normal;color:var(--green);font-weight:650}
+
+.search{position:relative;display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);transition:border-color .18s ease,box-shadow .18s ease;max-width:760px}
+.search:focus-within{border-color:var(--green2);box-shadow:0 0 0 4px rgba(31,122,68,.1),var(--shadow)}
+.search .ico{width:20px;height:20px;margin-left:16px;flex:none;color:var(--ink3)}
+.search input{flex:1;min-width:0;border:0;background:transparent;outline:none;font:inherit;font-size:16.5px;padding:16px 10px 16px 11px;color:var(--ink)}
+.search input::placeholder{color:#a8a695}
+.search input::-webkit-search-cancel-button{display:none}
+.btn-clear{flex:none;width:30px;height:30px;margin-right:9px;border:0;border-radius:50%;background:#f1efe5;color:var(--ink2);cursor:pointer;display:none;align-items:center;justify-content:center;font-size:15px;line-height:1}
+.btn-clear:hover{background:#e8e5d8}
+.btn-clear.show{display:flex}
+
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:14px;font-size:12.5px;color:var(--ink3)}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ink2);cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.chip:hover{background:var(--green-soft);border-color:var(--green-line);color:var(--green)}
+.chip:active{transform:scale(.98)}
+
+/* ---------- 容器 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:6px 24px 64px}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin:26px 0 14px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:15.5px;font-weight:700;letter-spacing:.01em}
+.sec-head .sub{font-size:12.5px;color:var(--ink3)}
+
+/* ---------- 搜索结果 ---------- */
+.res{max-width:760px}
+.res-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:24px 0 10px;font-size:12.5px;color:var(--ink3)}
+.res-head b{color:var(--ink);font-weight:650;font-size:13px}
+.res-list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.res-item{display:flex;align-items:center;gap:14px;width:100%;padding:13px 18px;border:0;border-top:1px solid var(--line2);background:var(--card);text-align:left;cursor:pointer;transition:background .13s ease}
+.res-item:first-child{border-top:0}
+.res-item:hover,.res-item.active{background:var(--green-soft)}
+.res-main{flex:1;min-width:0}
+.res-name{font-weight:650;font-size:15px;line-height:1.35;display:block}
+.res-name mark{background:#ffe9a8;color:inherit;padding:0 1px;border-radius:2px}
+.res-meta{font-size:11.5px;color:var(--ink3);margin-top:3px;display:flex;gap:9px;flex-wrap:wrap}
+.res-meta .en{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res-stats{display:flex;gap:6px;flex:none}
+.res-more{padding:11px 18px;font-size:12px;color:var(--ink3);background:#fbfaf3;border-top:1px solid var(--line2)}
+
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:34px 24px;text-align:center;color:var(--ink2)}
+.empty strong{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
+.empty span{font-size:13px;color:var(--ink3)}
+
+/* ---------- 浏览区 ---------- */
+.letters{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 20px}
+.letters a{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;border-radius:7px;font-size:12px;color:var(--ink2);text-decoration:none;border:1px solid transparent}
+.letters a:hover{background:var(--green-soft);border-color:var(--green-line);color:var(--green)}
+.letter-group{margin-bottom:24px;scroll-margin-top:74px}
+.letter-title{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--ink3)}
+.letter-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:10px}
+.mcard{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 11px;cursor:pointer;color:inherit;font:inherit;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.mcard:hover{transform:translateY(-2px);border-color:var(--green-line);box-shadow:0 12px 24px -18px rgba(20,83,45,.5)}
+.mcard:active{transform:translateY(0)}
+.mcard .nm{display:block;font-weight:650;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.mcard .en{display:block;font-size:11px;color:var(--ink3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcard .ft{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:11px;color:var(--ink3);flex-wrap:wrap}
+.pill-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;background:#f3f1e8;border-radius:5px;padding:1px 5px;color:var(--ink2)}
+
+/* ---------- 详情 ---------- */
+.detail{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:74px}
+.dhead{position:relative;padding:20px 24px 18px;border-bottom:1px solid var(--line2);background:linear-gradient(180deg,#fbfaf4,#ffffff)}
+.btn-print{position:absolute;right:20px;top:16px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:9px;padding:6px 11px;font-size:12px;cursor:pointer;transition:border-color .15s ease,color .15s ease,background .15s ease}
+.btn-print:hover{border-color:var(--green-line);background:var(--green-soft);color:var(--green)}
+.btn-print svg{width:13px;height:13px}
+.panel-title{display:none;margin:0;padding:16px 16px 4px;font-size:13.5px;font-weight:700;color:var(--green)}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--ink3);font-size:12.5px;cursor:pointer;padding:4px 0;margin-bottom:12px}
+.back:hover{color:var(--green)}
+.dtitle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dtitle h2{margin:0;font-size:clamp(22px,3.2vw,29px);line-height:1.25;letter-spacing:-.01em;font-weight:750;overflow-wrap:anywhere}
+.den{margin:6px 0 0;font-size:12.5px;color:var(--ink3);letter-spacing:.01em}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px 22px;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line2)}
+.meta div{min-width:0}
+.meta dt{font-size:10.5px;letter-spacing:.09em;color:var(--ink3);margin-bottom:2px}
+.meta dd{margin:0;font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+.meta dd.num{font-variant-numeric:tabular-nums;font-weight:650}
+.sensory{margin-top:18px;padding:11px 14px;background:#fbfaf4;border:1px solid var(--line2);border-left:3px solid var(--green);border-radius:0 10px 10px 0}
+.sensory .lb{font-size:10.5px;letter-spacing:.1em;color:var(--green);font-weight:700;margin-bottom:3px}
+.sensory p{margin:0;font-size:12.8px;color:var(--ink2);line-height:1.75}
+
+.tabs{display:flex;gap:2px;padding:8px 14px 0;border-bottom:1px solid var(--line2);overflow-x:auto;background:var(--card)}
+.tab{border:0;background:transparent;padding:11px 13px;font-size:13px;color:var(--ink3);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;font-weight:550;display:inline-flex;align-items:center;gap:6px;transition:color .15s ease,border-color .15s ease}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--green);border-bottom-color:var(--green);font-weight:700}
+.tab .cnt{font-size:10.5px;background:#f1efe5;color:var(--ink2);border-radius:999px;padding:0 6px;line-height:17px;font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"] .cnt{background:var(--green-soft);color:var(--green)}
+
+.note{display:flex;gap:10px;padding:12px 16px;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:10px;margin:14px 16px 0;font-size:12.5px;color:#7a4409;line-height:1.65}
+.note svg{flex:none;margin-top:2px;width:15px;height:15px}
+.note.plain{background:#fbfaf4;border-color:var(--line2);color:var(--ink2)}
+
+.tbl-wrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.3px}
+.tbl caption{text-align:left;padding:14px 16px 8px;font-size:11.5px;color:var(--ink3)}
+.tbl thead th{position:sticky;top:0;z-index:1;background:#f7f5ec;color:var(--ink2);font-size:11px;letter-spacing:.09em;font-weight:700;text-align:left;padding:9px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:11px 16px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.6}
+.tbl tbody tr:hover{background:#fbfaf3}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl .c-ind{font-weight:600;min-width:132px;color:var(--ink)}
+.tbl .c-acc{font-weight:600;min-width:110px}
+.tbl .c-rej{color:var(--red);min-width:110px}
+.tbl .c-ded{white-space:nowrap;width:74px}
+.badge{display:inline-block;font-size:11px;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--ink3);background:#faf8f2;white-space:nowrap;line-height:18px}
+.badge.ded{color:var(--amber);background:var(--amber-soft);border-color:var(--amber-line);font-weight:650}
+.badge.rej{color:var(--red);background:var(--red-soft);border-color:var(--red-line)}
+
+.panel-body{padding:16px}
+.para{margin:0 0 12px;font-size:13px;color:var(--ink2);line-height:1.8}
+.para:last-child{margin-bottom:0}
+.para.raw{font-size:12.5px;color:var(--ink3);background:#fbfaf4;border:1px solid var(--line2);border-radius:10px;padding:12px 14px;line-height:1.75}
+.tip{font-size:12px;color:var(--ink3);margin:0 0 10px}
+
+footer{max-width:1180px;margin:0 auto;padding:0 24px 56px;font-size:11.5px;color:var(--ink3);line-height:1.8}
+footer b{color:var(--ink2);font-weight:600}
+
+[hidden]{display:none !important}
+
+@media (max-width:640px){
+  .topbar-in{padding:10px 16px}
+  .topmeta{display:none}
+  .hero{padding:30px 16px 4px}
+  .hero .lede{font-size:13.5px;margin-bottom:18px}
+  .wrap{padding:4px 16px 48px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .mcard{padding:10px 12px}
+  .mcard .nm{font-size:13px}
+  .res-item{padding:12px 14px;gap:10px}
+  .res-stats{display:none}
+  .dhead{padding:16px 16px 14px}
+  .btn-print{right:12px;top:12px;padding:5px 9px;font-size:11.5px}
+  .meta{grid-template-columns:repeat(2,1fr);gap:12px 14px}
+  .tbl thead th,.tbl td{padding:9px 12px}
+  footer{padding:0 16px 44px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+
+@media print{
+  .topbar,.hero,.res,.browse,.back,.tabs{display:none !important}
+  body{background:#fff}
+  .wrap{padding:0;max-width:none}
+  .detail{border:0;box-shadow:none;border-radius:0}
+  .dhead{background:#fff;border-bottom:1px solid #ccc}
+  .tabpanel{display:block !important;page-break-inside:avoid}
+  .tbl thead th{position:static;background:#f2f2f2}
+  table.tbl{font-size:11px}
+  .btn-print{display:none !important}
+  .panel-title{display:block}
+  .detail{page-break-inside:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 13c-3.2 0-5-1.9-5-5 3.2 0 5 1.9 5 5z"/><path d="M12 13c3.2 0 5-1.9 5-5-3.2 0-5 1.9-5 5z"/><path d="M12 9c-2.4 0-3.8-1.4-3.8-3.8C10.6 5.2 12 6.6 12 9z"/></svg>
+      </span>
+      嘉吉动物营养 · 原料标准库
+    </div>
+    <div class="topmeta" id="topmeta">
+      <span><b id="mCount">179</b> 种原料</span>
+      <span><b id="iCount">1423</b> 条指标</span>
+      <span><b id="dCount">985</b> 条扣款项</span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="hero">
+    <span class="eyebrow">CARGILL ANIMAL NUTRITION</span>
+    <h1>原料接收标准查询</h1>
+    <p class="lede">输入原料名称即可调出该原料的<em>接收标准</em>、<em>拒收标准</em>与<em>合同扣款项目</em>。支持中文、拼音、首字母和原料代号模糊匹配。</p>
+
+    <div class="search" role="search">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="试试输入：豆皮 / 玉米 / ddp / 豆粕" aria-label="按原料名称搜索" aria-describedby="searchHint">
+      <button class="btn-clear" id="clearBtn" type="button" aria-label="清空搜索">✕</button>
+    </div>
+
+    <div class="chips" id="chips"><span id="searchHint">常用：</span></div>
+  </section>
+
+  <div class="wrap">
+    <section id="res" class="res" hidden aria-live="polite"></section>
+    <section id="detail" hidden></section>
+    <section id="browse" class="browse"></section>
+  </div>
+</main>
+
+<footer>
+  <p><b>数据来源：</b>嘉吉中国动物营养部《通用原料标准 - 2023 修订 1115》，共 179 种原料、1423 条指标记录。</p>
+  <p><b>使用说明：</b>「扣款＝是」表示该指标纳入合同扣款范围，「否」表示不纳入；具体扣款比例与执行方式以采购合同条款为准。本页为标准文件的数字化查询工具，正式判定请以现行有效标准原件及合同为准。</p>
+</footer>
+
+<noscript>
+  <div class="wrap"><div class="empty"><strong>需要启用 JavaScript</strong><span>本页的搜索与筛选依赖脚本运行，请开启后再使用。</span></div></div>
+</noscript>
+
+<script type="application/json" id="app-data">{"meta":{"materials":179,"items":1423,"deductions":985,"source":"通用原料标准-2023修订 1115.pdf"},"materials":[{"n":"凹凸棒石（粉）","c":"90156","e":"ATP-FINE","b":"GB/T18823","p":"标准 P111 · PDF P121","s":["* 天然水合镁铝硅酸盐矿物，可以是粒状或经粉碎后的粉，无臭无味，具有矿 物本身自然色泽的细小颗粒，色泽稳定一致，无肉眼可见异物、无结块，流动性 好。统一正规包装."],"r":["参考标准: 《公告1773 饲料原料目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"aotubangshifen","pi":"atbsf","it":[["PH-做核心料载体","6～7.5","<6 或>7.5","是"],["氟 mg/kg","≤400",">400","是"],["水分%","≤6.0%",">6.3%","是"],["汞 mg/kg","≤0.1",">0.1","是"],["砷 mg/kg","≤10",">10","是"],["细度","全通 20 目筛，95%过 30 目， 80 目下<10%","不符合标准要求","是"],["铅 mg/kg","≤15",">15","是"],["镁","—","—","否"],["镉 mg/kg","≤10",">10","是"]],"cn":"凹凸棒石粉"},{"n":"白砂糖","c":"98","e":"white sugar","b":"GB/T18823","p":"标准 P122 · PDF P132","s":["* 以甘蔗或甜菜为原料经制糖工艺制取的精糖，主要成分为蔗糖。产品必须由 有资质的食品生产企业提供。产品为白色，透亮的细小颗粒，色泽稳定一致，无肉 眼可见异物、无结块，流动性好。统一正规包装。"],"r":["参考标准: 《饲料原料目录》、《GB/T18823 饲料检测结果判定的允许误差》。;"],"py":"baishatang","pi":"bst","it":[["含量","≥99%","<99%","是"],["水分%","≤0.6",">0.6","是"],["细度","100%通过 20 目筛","不符合标准要求","是"]],"cn":"白砂糖"},{"n":"斑蝥黄","c":"98894","e":"","b":"GB/T18823","p":"标准 P135 · PDF P145","s":["* 产品色泽稳定一致，无肉眼可见异物、无结块，流动性好。统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"banmaohuang","pi":"bmh","it":[["斑蝥黄（g/KG）","≥100","<100","是"],["水分%","≤8.0",">8.3","是"],["铅（以 Pb 计 mg/kg）","≤10.0",">10","是"]],"cn":"斑蝥黄"},{"n":"菜粕","c":"4781","e":"Rapeseed Meal -china","b":"NY/T 126-2005","p":"标准 P67 · PDF P77","s":["浅褐色至深褐色，碎片状，不焦不糊，无酸败，无霉变，无发热，无结 块，无虫蛀，无异味异臭，无异物，料温不超过环境温度 8℃，统一正规 包装 。"],"r":[],"py":"caipo","pi":"cp","it":[["呕吐毒素 (mg/kg)","猪料 ≤ 2 奶牛料 ≤2","超出时由配方评估","是"],["水分%","≤12",">13","是"],["玉米赤霉烯酮 (mg/kg)","猪料 ≤0.2 奶牛料 ≤0.2","超出时由配方评估","是"],["硫苷 umol/g","≤75",">75","是"],["粗灰分%","≤8",">9","是"],["粗纤维%","≤12",">14","否"],["粗脂肪%","≤3.0","","否"],["粗蛋白质%","≥37","<35","是"],["赖氨酸%","≥1.3","<1.3","否"],["黄曲霉毒素 B1 （μ g/kg）","猪料 ≤30 奶牛料 ≤30",">30","是"]],"cn":"菜粕"},{"n":"蚕蛹（粉）","c":"8565","e":"Silkworms-whole","b":"NY/T 137-1989","p":"标准 P19 · PDF P29","s":["黄褐色，粉状；具有正常的烤香味，无焦灼味，无氨臭味其他异味，无霉 变、无发热结块，无虫，无掺假，无异物，统一正规包装。"],"r":[],"py":"canyongfen","pi":"cyf","it":[["大肠杆菌","不得检出","—","否"],["氯化钠%","≤1",">1.5","否"],["水分%","≤10",">12","是"],["沙门氏菌(25g 中）","不得检出","—","否"],["粗灰分%","≤4",">5","是"],["粗纤维%","≤5",">6","否"],["粗脂肪%","≥24","<22","是"],["粗蛋白质%","≥55","<53","是"],["酸价 mgKOH/g","—","—","否"]],"cn":"蚕蛹粉"},{"n":"肠膜蛋白粉","c":"2333","e":"Digest-Porcine Dried","b":"","p":"标准 P13 · PDF P23","s":["灰黄色粉状，色泽一致，无块状物，无杂质，无腐败变质气味，无霉变， 无发热，无结块，无虫蛀，无异味异臭，无异物，统一正规包装."],"r":[],"py":"changmodanbaifen","pi":"cmdbf","it":[["大肠杆菌","不得检出","—","否"],["氯化钠%","≤4",">5","否"],["水分%","≤6",">7","是"],["沙门氏菌(25g 中）","不得检出","—","否"],["粗灰分%","≤16",">18","是"],["粗脂肪%","≤3",">5","否"],["粗蛋白质%","≥50","<48","是"]],"cn":"肠膜蛋白粉"},{"n":"产朊假丝酵母蛋白","c":"90525","e":"YEAST","b":"NY/T 1969-2010","p":"标准 P75 · PDF P85","s":["麦黄色，有发酵香味，无霉变、结块，无异味异臭，无异物。统一正规包 装。"],"r":[],"py":"chanruanjiasijiaomudanbai","pi":"crjsjmdb","it":[["亚硝酸盐 mg/kg","≤15",">15","否"],["呕吐毒素 (mg/kg)","猪料 ≤ 2.5 奶牛料 ≤2.5","超出时由配方评估","是"],["水分%","（夏季 4～10 月）≤12",">14","是"],["水分%（分项标准）","（冬季）≤14",">16","否"],["玉米赤霉烯酮 (mg/kg)","猪料 ≤0.5 奶牛料 ≤0.5","超出时由配方评估","是"],["粗灰分%","≤13",">14","是"],["粗脂肪%","≥16","<14","是"],["粗蛋白质%","≥29","<27","是"],["黄曲霉毒素 B1 （μ g/kg）","猪料 ≤30 奶牛料 ≤30",">30","是"]],"cn":"产朊假丝酵母蛋白"},{"n":"大豆分离蛋白","c":"7336","e":"Soy Isolate D 82% PTI","b":"","p":"标准 P72 · PDF P82","s":["白色粉末，类似增白的面粉，色泽一致，无酸败，无霉变，无发 热，无结块，无虫蛀，无异味异臭，无异物，料温不超过环境温度 8℃，统一正 规包装."],"r":[],"py":"dadoufenlidanbai","pi":"ddfldb","it":[["亚硝酸盐 mg/kg","≤15",">15","否"],["呕吐毒素 (mg/kg)","猪料 ≤ 1 奶牛料 ≤1","超出时由配方评估","是"],["水分%","≤9",">10","是"],["玉米赤霉烯酮 (mg/kg)","猪料 ≤0.5 奶牛料 ≤0.5","超出时由配方评估","是"],["粗灰分%","≤6",">7","是"],["粗纤维%","≤1",">2","否"],["粗脂肪%","≥1.5","<2","否"],["粗蛋白质%","≥88","<86","是"],["黄曲霉毒素 B1 （μ g/kg）","猪料 ≤30 奶牛料 ≤30",">30","是"]],"cn":"大豆分离蛋白"},{"n":"大豆磷脂油","c":"1501","e":"fat-soy Lecithin oil","b":"","p":"标准 P5 · PDF P15","s":["黄色粘稠状液体，流动性好，具有大豆磷脂的天然滋味和芳香，无酸败异 味，无掺杂掺假。"],"r":[],"py":"dadoulinzhiyou","pi":"ddlzy","it":[["丙酮不溶物","—","—","否"],["水分%","≤1.0%",">1.0%","否"],["磷脂含量%","60-65%","<60%","是"],["粗脂肪%","≥95.0%","<95.0%","否"],["过氧化值 mmol/kg","≤10.0 mmol/kg",">15.0 mmol/kg","是"],["酸价 mgKOH/g","≤3.0 mgKOH/g",">10.0 mgKOH/g","是"]],"cn":"大豆磷脂油"},{"n":"大豆磷脂油粉","c":"91501","e":"Lecithin Solid","b":"","p":"标准 P7 · PDF P17","s":["具有大豆磷脂的天然滋味和芳香,无掺假、发霉、结块、酸败异味，不含 三聚氰胺，未被污染且无虫害;批次外观颜色基本保持一致."],"r":[],"py":"dadoulinzhiyoufen","pi":"ddlzyf","it":[["水分%","<10.0%","≥12.0%","是"],["磷脂","≥28%","<26%","是"],["粗脂肪%","≥50.0%","<48.0%","是"],["过氧化值 mmol/kg","—","—","否"],["酸价 mgKOH/g","—","—","否"]],"cn":"大豆磷脂油粉"},{"n":"大豆浓缩蛋白","c":"259","e":"","b":"","p":"标准 P60 · PDF P70","s":["淡灰白或浅黄，粉状，色泽一致，无酸败，无霉变，无发热，无结块，无 虫蛀，无异味异臭，无异物，料温不超过环境温度 8℃，统一正规包装。"],"r":[],"py":"dadounongsuodanbai","pi":"ddnsdb","it":[["水分%","≤8",">10","是"],["粗灰分%","≤7",">9","是"],["粗纤维%","≤3.5",">4","否"],["粗蛋白质%","≥65","<65","是"]],"cn":"大豆浓缩蛋白"},{"n":"大豆皮","c":"16","e":"Soybean hulls","b":"","p":"标准 P46 · PDF P56","s":["浅灰色，呈片状或小饼状，有明显大豆外形痕迹。色泽一致，无发霉、发 热、结块及异味、异臭，无生虫，统一正规包装 。"],"r":[],"py":"dadoupi","pi":"ddp","it":[["ADF%","≤49",">52","否"],["NDF%","≤65",">70","否"],["水分%","≤11",">12","是"],["粗灰分%","≤6",">7","是"],["粗纤维%","≤38",">42","否"],["粗蛋白质%","≥9","<8","否"],["黄曲霉毒素 B1 （μg/k g）","奶牛料 ≤10","奶牛料 10-20 之间由配 方师评估,大于 20 退货","是"]],"cn":"大豆皮"},{"n":"大豆油","c":"275","e":"Soybean Oil","b":"GB 1535-2017","p":"标准 P1 · PDF P11","s":["新鲜无哈味，浅黄色粘稠状液体，具豆腥味，无酸败异味，无掺杂掺假。"],"r":[],"py":"dadouyou","pi":"ddy","it":[["Anisidine value 茴香胺值","≤5.0",">5.0","否"],["Free fatty acids% 游离脂肪酸","≤1.0",">1.0","是"],["Unsanponifible matter% 不可皂化物","≤1.0",">1.0","是"],["水分%","≤0.1",">0.2","是"],["溶剂残留量 mg/kg:","≤50",">50","否"],["碘价 g/100g 油","120-140","<120 或>140","否"],["粗脂肪%：","≥99.8","<99.5","是"],["过氧化值 mmol/KG：","≤5",">5","是"],["酸价 mgKOH/g：","≤3.0",">3.0","是"]],"cn":"大豆油"},{"n":"大麦","c":"1","e":"Barley-Ground","b":"NY/T 210-1992","p":"标准 P76 · PDF P86","s":["籽粒饱满整齐，色泽新鲜一致，无活虫,无发酵、霉变、结块及异味异嗅，无 化学物质（尤其是薰蒸药品），无发热,统一正规包装."],"r":[],"py":"damai","pi":"dm","it":[["不完善粒%","≤5.0","> 6.0","是"],["呕吐毒素 (mg/kg)","猪料 ≤ 1 奶牛料 ≤1","超出时由配方评估","是"],["容重（g/l）","≥625","<620","否"],["杂质%","≤2.0","> 3.0","是"],["水分%","≤14.0",">14.5","是"],["玉米赤霉烯酮 (mg/kg)","猪料 ≤0.5 奶牛料 ≤0.5","超出时由配方评估","是"],["粗灰分%","≤2.5",">3.5","否"],["粗纤维%","≤5",">5.5","否"],["粗蛋白质%","≥9","<8","否"],["霉变率%","≤2.0","> 2.0","是"],["黄曲霉毒素 B1 （μg/kg）","猪料 ≤20 奶牛料 ≤20","超出时由配方评估","是"]],"cn":"大麦"},{"n":"大麦芽根","c":"32","e":"Malt Sprouts","b":"","p":"标准 P48 · PDF P58","s":["浅褐色，粉状；闻起来特有香味，口感略带苦味，无发酵酸败，无发霉， 无发热，无结块，无异味异臭，无生虫，无掺杂，统一正规包装。"],"r":[],"py":"damaiyagen","pi":"dmyg","it":[["水分%","≤8",">10","是"],["粗灰分%","≤6",">8","是"],["粗纤维%","≤8",">9","否"],["粗脂肪%","≥1","<0.5","否"],["粗蛋白质%","≥25","<24","是"]],"cn":"大麦芽根"},{"n":"大米蛋白粉","c":"5676","e":"Rice Protein Conc","b":"DB43/T 1061—2015","p":"标准 P39 · PDF P49","s":["米黄色或淡黄色粉末状，色泽均匀一致，无发酵、霉变、结块及异味。无 异物，料温不超过环境温度 8℃，统一正规包装。"],"r":[],"py":"damidanbaifen","pi":"dmdbf","it":[["伏马毒素(mg/kg)","奶牛料 ≤3.6","","否"],["呕吐毒素 (mg/kg)","奶牛料 ≤1","超出时由配方评估","是"],["水分%","≤10",">11","是"],["玉米赤霉烯酮 (mg/kg)","奶牛料 ≤0.5","","是"],["粗灰分%","≤4",">5","否"],["粗纤维%","≤3",">5","否"],["粗脂肪%","≥5.0","<5.0","否"],["粗蛋白质%","≥65","<63","是"],["赭曲霉毒素 （μg/kg）","奶牛料 ≤50","","否"],["黄曲霉毒素 B1 （μg/kg）","奶牛料 ≤15","","是"]],"cn":"大米蛋白粉"},{"n":"大米蛋白粉 （低蛋白）","c":"95676","e":"Rice Protein Conc Local","b":"","p":"标准 P163 · PDF P173","s":["白色、灰白色、土黄色，粉状，色泽一致，略有发酵气味，无稻壳，无碎 米，无霉变、无发热，无结块，无虫蛀，无异味异臭，无异物，料温不超过环 境温度 8℃，统一正规包装。"],"r":[],"py":"damidanbaifendidanbai","pi":"dmdbfddb","it":[["伏马毒素(mg/kg)","奶牛料 ≤3.6","","否"],["呕吐毒素 (mg/kg)","奶牛料 ≤1","超出时由配方评估","是"],["水分%","≤10",">11","是"],["玉米赤霉烯酮 (mg/kg)","奶牛料 ≤0.5","","是"],["粗灰分%","≤4",">5","否"],["粗纤维%","≤3",">5","否"],["粗脂肪%","≥6","<5.5","否"],["粗蛋白质%","≥60","<58","是"],["赭曲霉毒素 （μg/kg）","奶牛料 ≤50","","否"],["黄曲霉毒素 B1 （μg/kg）","奶牛料 ≤15","","是"]],"cn":"大米蛋白粉低蛋白"},{"n":"稻壳粉(砻糠粉)","c":"119","e":"Rice Hulls","b":"","p":"标准 P36 · PDF P46","s":["色泽呈新鲜淡黄色，粉末状，无活虫，无异味异臭，无发热，料温不超过环 境温度 8℃，统一正规包装."],"r":[],"py":"daokefenlongkangfen","pi":"dkflkf","it":[["水分%","≤8",">9","是"],["灰分","≤18",">20","是"],["粒度","24 目全通过","24 目有筛上物","否"],["粗纤维%","≤33",">35","否"],["镉 mg/kg","≤1.0",">1.0","否"]],"cn":"稻壳粉砻糠粉"},{"n":"碘化钾","c":"8308","e":"","b":"GB 7300.301；GB/T18823","p":"标准 P107 · PDF P117","s":["* 白色结晶性粉末，无臭，有苦味或碱味，易溶于水，易潮解，遇热、日 光或吸潮易潮解，稳定性较差。原厂正规包装，不得破损，无污染，批准 的供应商或生产商，真实有效的生产许可证、批准文号、检验报告"],"r":["参考标准: 《GB 7300.301 饲料添加剂 第三部分 ：矿物元素及其络（螯）合 物 碘化钾》、《GB/T18823 饲料检测结果判定的允许误差》。;"],"py":"dianhuajia","pi":"dhj","it":[["含量(以 I 计)%","≥74.9","<74.9","是"],["干燥减量%","≤1.0",">1.2","是"],["溶解性试验","澄清透明","—","是"],["砷 mg/kg","≤2.0",">2.0","是"],["细度","95%通过 0.8mm（24 目）试验筛","不符合标准要求","是"],["钡 mg/kg","≤10",">10","是"],["铅 mg/kg","≤8",">8","是"]],"cn":"碘化钾"},{"n":"碘酸钙","c":"90486","e":"","b":"GB/T18823","p":"标准 P157 · PDF P167","s":["* 白色结晶性粉末，无臭，（微溶于水，不易潮解）。原厂正规包装，不 得破损，无污染，批准的供应商或生产商，真实有效的生产许可证、批准 文号、检验报告。"],"r":["参考标准: 《HG2418 饲料级 碘酸钙》、《生产商企业标准》、《GB/T18823 饲 料检测结果判定的允许误差》。;"],"py":"diansuangai","pi":"dsg","it":[["水分，%","≤0.5",">0.5","否"],["汞 mg/kg","≤0.2",">0.2","是"],["砷 mg/kg","≤5.0",">5.0","是"],["碘 含 量 （ 以 I 计），%","≥5.0","<5.0","是"],["碘 酸 钙 含 量 （ 以 Ca(IO3)2·H2O 计），%","≥8.0","<8.0","是"],["细度","95%通过 80 目筛，全通 40 目筛","不符合标准要求","是"],["铅 mg/kg","≤10.0",">10.0","是"],["镉 mg/kg","≤2.0",">2.0","是"]],"cn":"碘酸钙"},{"n":"碘酸钙 5%","c":"98647","e":"","b":"GB/T18823","p":"标准 P113 · PDF P123","s":["* 白色结晶性粉末，无臭，（微溶于水，不易潮解）。原厂正规包装，不 得破损，无污染，批准的供应商或生产商，真实有效的生产许可证、批准 文号、检验报告。"],"r":["参考标准: 《HG2418 饲料级 碘酸钙》、《生产商企业标准》、《GB/T18823 饲 料检测结果判定的允许误差》。;"],"py":"diansuangai","pi":"dsg","it":[["含量(以 I 计)%","≥5.0","<5.0","是"],["干燥减量%","≤5.0",">5.3","是"],["砷 mg/kg","≤5.0",">5.0","是"],["细度","95%通过 80 目筛，全通 40 目筛","不符合标准要求","是"]],"cn":"碘酸钙"},{"n":"低蛋白乳清粉","c":"2463","e":"Whey Permeate","b":"GB 11674-2010","p":"标准 P184 · PDF P194","s":["白色或乳白色，颜色一致。无霉变，焦糊，异味异嗅；无结块，具有乳清粉 特有的香味，呈粉状，流动性好。不含有其它杂质，温水溶解后均匀一致，无 悬浮物、沉淀物。"],"r":[],"py":"didanbairuqingfen","pi":"ddbrqf","it":[["PH (10% 20℃)","6.2～7.2",">7.2 或<6.2","否"],["大肠菌群 MPN/100g","≤40",">40","否"],["总砷 mg/kg","≤1",">1","否"],["无水乳糖","≥76","<76","是"],["氯化钠%","≤3",">3.0","是"],["水分%","≤5",">5","是"],["沙门氏菌","不得检出","检出","是"],["粗灰分%","≤10",">10","是"],["粗脂肪%","≤1.5",">1.5","是"],["粗蛋白%","≤7",">7","是"],["铅 mg/kg","≤1.5",">1.5","否"],["霉菌总数 cfu/g","≤1000",">1000","是"]],"cn":"低蛋白乳清粉"},{"n":"豆粕 (大豆粕)","c":"37","e":"Soybean Meal - Protein 43-46%","b":"GB/T 19541-2017","p":"标准 P51 · PDF P61","s":["色泽浅黄或黄色，呈碎片/粒状，新鲜一致；无发热，霉变，糊味及异味 异嗅；无结块，具有豆粕特有的香味，无生虫，料温不超过环境温度 8℃，统一正规包装."],"r":["备注: 大于 13%部分按照 1 水分%* ≤13.0 >14.0 倍扣款。 如果蛋白大于等于 42.5%不进行扣款, 如 粗蛋白质%* ≥43 <42 果蛋白低于 42.5%, 蛋 白按照“43-实际检测 值”进行扣款。 粗纤维% ≤7.0 >9 — 大于 7.0%按照 1 倍 粗灰分%* ≤7.0 >8.5 扣款 脲酶活性* ≤0.3 >0.3 KOH 蛋白质溶解 超出时由技术配方 70-85 <70 或>85 度(%) 评估 黄曲霉毒素 B1* ≤30 >30 （μg/kg） - 玉米赤霉烯酮* 猪料 ≤0.3 超过时由配方师 - (mg/kg) 奶牛料 ≤0.3 评估 - 呕吐毒素* 猪料 ≤ 1 超过时由配方 - (mg/kg) 奶牛料 ≤1 师评估 亚硝酸(mg/kg） ≤15 >15 —;","备注: 大于 13%部分按照 1 水分%* ≤13 >14 倍扣款. 如果蛋白大于等于 45.5%不进行扣款, 如 <45 粗蛋白质%* ≥46 果蛋白低于 45.5%, <46（膨化用） 蛋白按照“46-实际检 测值”进行扣款。 粗纤维% ≤4.5 >7 — 大于 7.0%按照 1 倍扣 粗灰分%* ≤7.0 >8.5 款. 脲酶活性 ≤0.3 >0.3 KOH 蛋白质溶解度 70-85 <70 或>85 超出时由技术配方评 (%) 估 黄曲霉毒素 B1* ≤30 >30 （μg/kg） - 玉米赤霉烯酮* 猪料 ≤0.3 超过时由配方师 - (mg/kg) 奶牛料 ≤0.3 评估 - 呕吐毒素* (mg/kg) 猪料 ≤ 1 超过时由配方 - 奶牛料 ≤1 师评估;"],"py":"doupodadoupo","pi":"dpddp","it":[["KOH 蛋白质溶解 度(%)","70-85","<70 或>85","否"],["亚硝酸(mg/kg）","≤15",">15","否"],["呕吐毒素 (mg/kg)","猪料 ≤ 1 奶牛料 ≤1","超过时由配方 师评估","是"],["水分%","≤13.0",">14.0","是"],["玉米赤霉烯酮 (mg/kg)","猪料 ≤0.3 奶牛料 ≤0.3","超过时由配方师 评估","是"],["粗灰分%","≤7.0",">8.5","是"],["粗纤维%","≤7.0",">9","否"],["脲酶活性","≤0.3",">0.3","是"],["黄曲霉毒素 B1 （μg/kg）","≤30",">30","是"],["KOH 蛋白质溶解度 (%)","70-85","<70 或>85","否"],["水分%","≤13",">14","是"],["粗纤维%","≤4.5",">7","否"],["脲酶活性","≤0.3",">0.3","否"]],"cn":"豆粕大豆粕"},{"n":"二氧化硅","c":"98648","e":"Silicon Dioxide","b":"GB/T18823；DB35/T 1208","p":"标准 P116 · PDF P126","s":["* 白色高度分散的无定形粉末或絮状粉末，无臭无味，（有吸附性和吸水 性，在空气中吸水后成为聚集的细粒）。统一正规包装."],"r":["参考标准: 《GB/T18823 饲料检测结果判定的允许误差》。;"],"py":"eryanghuagui","pi":"eyhg","it":[["含量(以 SiO 计)% 2","≥96","<96","是"],["干燥减量%","≤5.0",">5.5","是"],["灼烧减量%","≤8.5",">9.0","是"],["砷 mg/kg","≤3.0",">3.0","是"],["细度","全通 20 目筛，95%过 30 目，80 目下<10%","不符合标准要求","是"],["铅 mg/kg","≤10",">10","是"]],"cn":"二氧化硅"},{"n":"发酵豆粕","c":"97462","e":"Soybean -fermented","b":"NY/T 2218-2012","p":"标准 P65 · PDF P75","s":["浅黄色，粉状，气味有发酵和烤熟大豆香，不焦不糊，色泽一 致，无酸败，无霉变，无发热，无结块，无虫蛀，无异味异臭，无异物，料温不 超过环境温度 8℃，统一正规包装."],"r":[],"py":"fajiaodoupo","pi":"fjdp","it":[["AAD-IDX","≥11","<11","是"],["Fat%","≤1.5",">1.5","是"],["KOH 蛋白质溶解度%","70～85",">85 或<70","是"],["ivpd","≥8.5","<8.5","是"],["呕吐毒素 ppb","≤500",">500","是"],["水分%","≤12",">12","是"],["水苏糖","<1",">1","否"],["玉米赤霉烯酮 ppb","≤200",">200","是"],["粗灰分%","≤8",">8","是"],["粗纤维%","≤6",">6","是"],["粗蛋白%","≥50","<49","是"],["脲酶活性","≤0.2",">0.2","是"],["酸溶蛋白",">8","<8","否"],["黄曲霉毒素 ppb","≤10",">10","是"]],"cn":"发酵豆粕"},{"n":"方便面渣","c":"3534","e":"Noodles- WHEAT OIL FRIED","b":"","p":"标准 P86 · PDF P96","s":["粉状，油炸面饼香味，只有面饼，没有调料包等杂质，无氧化酸败，无 霉变，无发热，无结块，无虫蛀，无异味异臭，无异物，统一正规包装。"],"r":[],"py":"fangbianmianzha","pi":"fbmz","it":[["水分%","≤6",">8","是"],["盐分（氯化钠%）","—","—","否"],["粗灰分%","≤4.5",">5.5","是"],["粗纤维%","≤1.5",">2","否"],["粗脂肪%","≥20","<18","是"],["粗蛋白质%","≥8","<7","是"]],"cn":"方便面渣"},{"n":"防霉剂（丙酸钙）","c":"581","e":"calcium propionate","b":"GB/T18823","p":"标准 P126 · PDF P136","s":["* 产品色泽稳定一致，具有浓烈酸味，无肉眼可见异物、无结块，流动性好。 统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"fangmeijibingsuangai","pi":"fmjbsg","it":[["丙酸钙%","≥98.5%","<98.5%","是"],["水分%","≤6.0",">6.3","是"]],"cn":"防霉剂丙酸钙"},{"n":"沸石粉","c":"3061","e":"Zeolite","b":"GB/T21695；GB/T18823","p":"标准 P103 · PDF P113","s":["* 天然斜发沸石或丝光沸石经粉碎获得的产品，无臭无味，具有矿物本身自然 色泽的细小颗粒或粉末，色泽稳定一致，无肉眼可见异物、无结块，流动性好。统 一正规包装."],"r":["参考标准: 《GB/T21695 饲料级 沸石粉》、《GB/T18823 饲料检测结果判定的允许 误差》。;"],"py":"feishifen","pi":"fsf","it":[["Ca%","≤2.0",">2.5","是"],["PH-做核心料载体","6～7.5","<6 或>7.5","是"],["吸氨值(mmol/100g)","≥80","<70","是"],["吸蓝量","—","—","否"],["氟 mg/kg","≤400",">400","是"],["水分%","≤6.0",">6.3","是"],["汞 mg/kg","≤1",">1","是"],["砷 mg/kg","≤10",">10","是"],["细度","95%通过 0.9mm（20 目）试 验筛","不符合标准要求","否"],["铅 mg/kg","≤15",">15","是"],["镉 mg/kg","≤10",">10","是"]],"cn":"沸石粉"},{"n":"复合酸度调节剂（甲酸、柠檬酸、富马酸）","c":"93004","e":"ACID-PROMOTE AD 202","b":"GB/T18823","p":"标准 P127 · PDF P137","s":["* 产品色泽稳定一致，具有浓烈酸味，无肉眼可见异物、无结块，流动性好。 统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"fuhesuandutiaojiejijiasuanningmengsuanfumasuan","pi":"fhsdtjjjsnmsfms","it":[["富马酸","≥13.0","<13.0","是"],["柠檬酸","≥14.0","<14.0","是"],["水分%","≤15.0",">15.5","是"],["甲酸","≥15.5","<15.5","是"],["砷 mg/kg","≤10.0",">10","是"],["铅 mg/kg","≤30.0",">30","是"]],"cn":"复合酸度调节剂甲酸柠檬酸富马酸"},{"n":"β-甘露聚糖酶","c":"9803","e":"β-Mannanase","b":"GB/T18823","p":"标准 P129 · PDF P139","s":["* 产品色泽稳定一致，主成分β-甘露聚糖酶产自迟缓芽孢杆菌发酵液，无肉 眼可见异物、无结块，流动性好。统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"ganlujutangmei","pi":"gljtm","it":[["β-甘露聚糖酶（U/kg）","≥1.6X108","<1.6X108","是"],["大肠杆菌(个/100g)","≤3000",">3000","否"],["水分%","≤10.0",">10.3","是"],["沙门氏菌(25g 中）","不得检出","检出","是"],["砷 mg/kg","≤3",">3","是"],["铅 mg/kg","≤10",">10","是"],["镉 mg/kg","≤0.5",">0.5","是"],["黄曲霉毒素 B1 （μg/kg）","≤10.0",">10","是"]],"cn":"甘露聚糖酶"},{"n":"干啤酒糟","c":"31","e":"Brewers Grains","b":"NY/T 3135-2017","p":"标准 P47 · PDF P57","s":["黄色、黄褐色或褐色的颗粒及粉末，具有特有的气味，无发酵酸败，无发 霉，无发热，无结块，无异味异臭，无生虫，无掺杂，统一正规包装 。"],"r":[],"py":"ganpijiuzao","pi":"gpjz","it":[["水分%","≤12",">12","是"],["粗灰分%","≤4",">5","是"],["粗纤维%","≤15",">17","否"],["粗脂肪%","≥6","<6","是"],["粗蛋白质%","≥26","<25","是"],["黄曲霉毒素 B1 （μg/ kg）","奶牛料 ≤10","奶牛料 10-20 之间由配 方师评估,大于 20 退货","是"]],"cn":"干啤酒糟"},{"n":"甘蔗糖蜜","c":"46","e":"Molasses-Cane","b":"QB/T 2684-2005","p":"标准 P40 · PDF P50","s":["深褐色粘稠状液体，具有浓烈的焦糖香味，无发酵，无异味异臭，无异物。"],"r":[],"py":"ganzhetangmi","pi":"gztm","it":[["度 加水稀释","≥65","<60","是"],["总糖 %","≥50","<48","否"],["折射锤 纯糖蜜","≥80","<75","否"],["杂质%","40 目筛全通","40 目筛有筛上物","否"],["水分% 加水稀释","≤37",">43","是"],["粗灰分%","≤11.5",">12.5","是"],["纯糖蜜 水分%","≤30",">35","是"],["纯糖蜜 蔗糖 %","≥30","<25","否"],["菌落总数 CFU/g","≤5.0*105",">5.0*105","否"],["蔗糖 % 加水稀释","≥24","<20","否"],["酸度","≤15",">17","否"],["铜","≤10mg/kg",">10mg/kg","否"]],"cn":"甘蔗糖蜜"},{"n":"高蛋白乳清粉","c":"23","e":"Whey dried","b":"NY/T 1563-2007","p":"标准 P42 · PDF P52","s":["白色或乳白色，颜色一致。无霉变，焦糊，异味异嗅；无结块，具有乳清 粉特有的香味，呈粉状，流动性好。不含有其它杂质，温水溶解后均匀一致， 无悬浮物、沉淀物。"],"r":[],"py":"gaodanbairuqingfen","pi":"gdbrqf","it":[["pH","6.0-6.5",">6.5 或<6.0","否"],["大肠菌群 MPN/100g","≤40",">40","否"],["总砷 mg/kg","≤1",">1","否"],["无水乳糖","≥65","<65","是"],["氮溶解指数\"","≥98","<98","否"],["氯化钠%","≤3",">3","是"],["水分%","≤5",">5","是"],["沙门氏菌","不得检出","检出","是"],["粗灰分%","≤9",">9","是"],["粗脂肪%","≤1.5",">1.5","是"],["粗蛋白%","≥11","<11","是"],["铅 mg/kg","≤1.5",">1.5","否"],["霉菌总数 cfu/g","≤1000",">1000","是"]],"cn":"高蛋白乳清粉"},{"n":"高粱 (进口)","c":"5","e":"Milo-Fine Ground","b":"NY/T 115","p":"标准 P77 · PDF P87","s":["白色细粉状，气味新鲜，无霉变，无酸败，无发热，无结块，无虫蛀，无异 味异臭，无异物，料温不超过环境温度 8℃，统一正规包装.参考"],"r":[],"py":"gaoliangjinkou","pi":"gljk","it":[["单宁","≤0.3","-","是"],["呕吐毒素 (mg/kg)","猪料 ≤ 1 奶牛料 ≤1","超出时由配方评估","是"],["容重（g/l）","≥710","<700","否"],["杂质%","≤2.0","> 3.0","是"],["水分%","≤ 14.5",">14.5","是"],["玉米赤霉烯酮 (mg/kg)","猪料 ≤0.5 奶牛料 ≤0.5","超出时由配方评估","是"],["粗灰分%","≤2.0",">2.5","否"],["粗纤维%","≤2.0",">2.5","否"],["粗蛋白质%","≥ 8 .0","<7.0","否"],["霉变率%","≤2.0","> 2.0","是"],["黄曲霉毒素 B1 （μg/kg）","猪料 ≤20 奶牛料 ≤20","超出时由配方评估","是"]],"cn":"高粱进口"},{"n":"谷氨酸渣","c":"8305","e":"Single Cell Protein","b":"","p":"标准 P73 · PDF P83","s":["颜色为黄色小碎粒，具有较浓的特有香味，色泽一致，无酸败，无霉 变，无发热，无结块，无虫蛀，无异味异臭，无异物，料温不超过环境温度 8℃,统一正规包装."],"r":[],"py":"guansuanzha","pi":"gasz","it":[["亚硝酸盐 mg/kg","≤15",">15","否"],["呕吐毒素 (mg/kg)","奶牛料 ≤1","1-5 之间由配方师评估, 大于 5 退货","是"],["水分%","≤10",">11","是"],["汞 mg/kg","≤0.1",">0.1","是"],["玉米赤霉烯酮(mg/kg)","≤0.5",">1","是"],["粗灰分%","≤5",">6","是"],["粗蛋白质%","≥65","<64","是"],["铵盐","—","—","否"],["黄曲霉毒素 B1 （μg/kg）","猪料≤20 奶牛料 ≤10","奶牛料 10-20 之间由配方师 评估,大于 20 退货","是"]],"cn":"谷氨酸渣"},{"n":"谷朊粉","c":"6223","e":"Wheat Gluten Meal","b":"","p":"标准 P70 · PDF P80","s":["感官要求 呈淡黄色粉末状，无酸味，无异味，无杂质，不粘手。"],"r":[],"py":"guruanfen","pi":"grf","it":[["亚硝酸盐 mg/kg","≤15",">15","否"],["吸水率","≥170","<160","否"],["水分%","≤8",">9","是"],["粗灰分%","≤1",">2","是"],["粗蛋白质%","≥85","<80","是"]],"cn":"谷朊粉"},{"n":"红花籽粕（三级）","c":"151","e":"Safflower Seed Meal","b":"","p":"标准 P59 · PDF P69","s":["未脱壳或脱壳之红花籽经机械压榨或溶剂提油后之残粕，粉碎后即得红花 籽粕。淡褐色至暗褐色，类似于玉米胚芽粕，80%脱壳红花籽粕可通过Ф 16 的标准筛，比重 0.5—0.6kg/L(脱壳)。应新鲜一致，不可有发酵、发 霉的腐败味道；无发热，无结块，无虫蛀，无异味异臭，无异物，料温不 超过环境温度 8℃，统一正规包装."],"r":[],"py":"honghuaziposanji","pi":"hhzpsj","it":[["水分%","≤12",">13","是"],["磷%","≥0.6","—","否"],["粗灰分%","≤10",">10","是"],["粗纤维%","≤44",">44","否"],["粗脂肪%","≤1.5","—","否"],["粗蛋白质%","≥18","<17","是"],["钙%","≤0.25","—","否"]],"cn":"红花籽粕三级"},{"n":"花生壳粉","c":"33","e":"Peanut Hulls","b":"","p":"标准 P181 · PDF P191","s":["灰黄色，质地均匀无异味，无明显霉变，结块。"],"r":[],"py":"huashengkefen","pi":"hskf","it":[["水分%","≤14",">14","是"],["粗灰分%","≤8",">9","是"],["粗纤维%","—","—","否"],["粗蛋白质%","≥5","<5","是"]],"cn":"花生壳粉"},{"n":"花生粕","c":"61","e":"Peanut Meal","b":"NY/T 133-1989","p":"标准 P55 · PDF P65","s":["黄褐色或浅褐色，碎粒状，特殊的花生香味，无霉变，无酸败，无发热， 无结块，无虫蛀，无异味异臭，无异物，料温不超过环境温度 8℃，统一 正规包装."],"r":[],"py":"huashengpo","pi":"hsp","it":[["呕吐毒素 (mg/kg)","猪料 ≤ 3.5 奶牛料 ≤3.5","超出时由配方评估","是"],["水分%","≤12",">13","是"],["玉米赤霉烯酮 (mg/kg)","猪料 ≤1 奶牛料 ≤1",">1","是"],["粗灰分%","≤7",">8","是"],["粗纤维%","≤8",">9","否"],["粗脂肪%","≤1.0",">1.0","否"],["粗蛋白质%","≥46","<45","是"],["黄曲霉毒素 B1 （μg/kg）","猪料 ≤50 奶牛料 ≤50",">50","是"]],"cn":"花生粕"},{"n":"混合型饲料添加剂 尿素","c":"93041","e":"","b":"GB/T18823","p":"标准 P108 · PDF P118","s":["* 以尿素为主要原料，玉米粉、蒙脱石、二氧化硅为载体和稀释剂，经粉 碎、糊化（或膨化）和冷却后的小颗粒或经粉碎后的粉，无臭无味，白色 或浅灰色，色泽稳定一致，无肉眼可见异物、无结块，流动性好。许可文 件包括 混合型饲料添加剂生产许可证、混合型饲料添加剂批准文号和产 品标准。标签强制标识内容为 主成分和水分%。"],"r":["参考标准: 农业部公告（2013）第2045号《饲料添加剂品种目录》、 《GB/T18823 饲料检测结果判定的允许误差》;"],"py":"hunhexingsiliaotianjiajiniaosu","pi":"hhxsltjjns","it":[["三聚氰胺 mg/kg","≤2.5",">2.5","是"],["主成分尿素含量%","≥70.0","<68.5","是"],["氟 mg/kg","≤1000",">1000","是"],["氮%","≥32","<32","是"],["水分%","≤10.0",">10.0","是"],["砷 mg/kg","≤10",">10","是"],["粗灰分%","≤30.0",">30.0","是"],["缩二脲%","≤1.0",">1.0","是"],["铅 mg/kg","≤30",">30","是"],["黄 曲 霉 毒 素 B1 （ μ g/kg）","≤10",">10","是"]],"cn":"混合型饲料添加剂尿素"},{"n":"混合型饲料添加剂 香味剂 （普乐新金金）","c":"10173","e":"Cinergy Fit 3S","b":"GB/T18823","p":"标准 P168 · PDF P178","s":["* 白色到黄色，带有棕色颗粒，流动性好。统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"hunhexingsiliaotianjiajixiangweijipulexinjinjin","pi":"hhxsltjjxwjplxjj","it":[["水分%","≤12",">12.5","否"],["百里香酚","3.0—4.6","<3.0 或>4.6","是"],["砷 mg/kg","≤3",">3","否"],["肉桂醛","7.1—10.7","<7.1 或>10.7","是"],["铅 mg/kg","≤10",">10","否"]],"cn":"混合型饲料添加剂香味剂普乐新金金"},{"n":"混合型饲料添加剂 香味剂 （普乐新金金浓缩型）","c":"10174","e":"","b":"GB/T18823","p":"标准 P169 · PDF P179","s":["* 奶油色到黄色粉末，带有灰褐色颗粒，流动性好。统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"hunhexingsiliaotianjiajixiangweijipulexinjinjinnongsuoxing","pi":"hhxsltjjxwjplxjjnsx","it":[["水分%","≤10.5",">11.5","否"],["百里香酚","5—7.2","<4.5 或>7.8","是"],["砷 mg/kg","≤10",">10","否"],["肉桂醛","11.5—17","<11 或>18","是"],["铅 mg/kg","≤40",">40","否"]],"cn":"混合型饲料添加剂香味剂普乐新金金浓缩型"},{"n":"混合型饲料添加剂 香味物质 （普乐新吉吉）","c":"10273","e":"","b":"GB/T18823","p":"标准 P170 · PDF P180","s":["* 奶油色到浅黄色粉末，带有灰褐色颗粒，流动性好。统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"hunhexingsiliaotianjiajixiangweiwuzhipulexinjiji","pi":"hhxsltjjxwwzplxjj","it":[["丁香酚","0.5—5","<0.4 或>5.5","是"],["水分%","≤20",">21","否"],["百里香酚","5—10","<4.5 或>11","是"],["砷 mg/kg","≤3",">3","否"],["肉桂醛","5—10","<4.5 或>11","是"],["铅 mg/kg","≤10",">10","否"],["香芹酚","2—5","<1.7 或>5.5","是"]],"cn":"混合型饲料添加剂香味物质普乐新吉吉"},{"n":"酱油糟","c":"3566","e":"Soybean By- Product-Fermented Sauce","b":"","p":"标准 P63 · PDF P73","s":["红褐色，色泽一致，无酸败，无霉变，无发热，无结块，无虫蛀，无异味 异臭，无异物，料温不超过环境温度 8℃，统一正规包装."],"r":[],"py":"jiangyouzao","pi":"jyz","it":[["亚硝酸盐 mg/kg","≤15",">15","否"],["氯化钠%","—","—","否"],["水分%","≤11",">12","是"],["粗灰分%","≤9",">10","是"],["粗纤维%","≤13",">15","否"],["粗脂肪%","≥8","<7","是"],["粗蛋白质%","≥26","<24","是"]],"cn":"酱油糟"},{"n":"碱式氯化铜","c":"90478","e":"Copper chloride hydroxide58%","b":"GB/T 21696；GB/T18823","p":"标准 P110 · PDF P120","s":["* 墨绿色或浅绿色粉末或颗粒，不溶于水，溶于酸或氨水，空气中稳定。 原厂正规包装，不得破损，无污染，批准的供应商或生产商，真实有效的 生产许可证、批准文号、检验报告。"],"r":["参考标准: 《GB/T 21696 饲料添加剂 碱式氯化铜》、《GB/T18823 饲料检测结 果判定的允许误差》。;"],"py":"jianshilvhuatong","pi":"jslht","it":[["含量(以 Cu 2 (OH) 3 Cl 计)%","≥98","<98","是"],["含量(以 Cu2+计)%","≥58","<58","是"],["砷 mg/kg","≤10",">10","是"],["细度","95%通过 60 目筛，全通 40 目筛","不符合标准要求","是"],["铅 mg/kg","≤10",">10","是"],["镉 mg/kg","≤3.0",">3.0","是"]],"cn":"碱式氯化铜"},{"n":"鸡肉粉","c":"25","e":"Poultry B-Product Meal","b":"NY/T 3969-2021","p":"标准 P10 · PDF P20","s":["黄色、棕黄色粉状，具有正常之香味、无焦糊味、变质、结块及异味异 嗅，无霉变，无发热和结块，无生虫，无异物，统一正规包装."],"r":[],"py":"jiroufen","pi":"jrf","it":[["氯化钠%","≤2.5",">3.5","否"],["水分%","≤10",">10","是"],["砷 mg/kg","≤10","—","否"],["磷%","1~3","<1 或>3","否"],["粗灰分%","≤20",">22","是"],["粗脂肪%","≤15",">15","是"],["粗蛋白质%","≥65","<63","是"],["胃蛋白酶消化率%","≥85","<85","否"],["酸价 mgKOH/g","≤7",">7","否"],["钙%","2~4","<2 或>5","否"]],"cn":"鸡肉粉"},{"n":"鸡肉粉(进口)","c":"11010","e":"Poultry by-product meal-HQ","b":"","p":"标准 P21 · PDF P31","s":["黄色、棕黄色粉状，具有正常之香味、无焦糊味、变质、结块及异味异 嗅，无霉变，无发热和结块，无生虫，无异物，统一正规包装."],"r":[],"py":"jiroufenjinkou","pi":"jrfjk","it":[["氯化钠%","≤2.5",">3.5","否"],["水分%","≤10",">12","是"],["砷 mg/kg","≤10","—","否"],["磷%","1~3","<1 或>3","是"],["粗灰分%","≤14",">16","是"],["粗脂肪%","≥12","<10","是"],["粗蛋白质%","≥65","<63","是"],["胃蛋白酶消化率%","—","—","否"],["酸价 mgKOH/g","≤2",">3.5","否"],["钙%","2~4","<2 或>5","否"]],"cn":"鸡肉粉进口"},{"n":"鸡油","c":"348","e":"Fat - Poultry","b":"","p":"标准 P2 · PDF P12","s":["浅黄色或微黄色，具有鸡油特有的气味，新鲜无哈味,无掺杂掺假等。"],"r":[],"py":"jiyou","pi":"jy","it":[["不皂化物%","<1 (m/m)%",">2.5 (m/m)%","否"],["丙二醛","—","—","否"],["水分%","≤0.5%","-","是"],["粗脂肪%","≥99.0%","<97.0%","是"],["过氧化值 mmol/kg","≤2.0 mmol/kg",">4.0 mmol/kg","是"],["酸价 mgKOH/g","≤2.0 mgKOH/g",">4.0 mgKOH/g","是"]],"cn":"鸡油"},{"n":"葵花籽仁粕","c":"120","e":"Sunflower Meal 30% PROTEIN","b":"GB/T 22463-2008","p":"标准 P58 · PDF P68","s":["淡灰白或浅褐色，粉状；色泽一致，不焦不糊，无酸败，无霉变，无发 热，无结块，无虫蛀，无异味异臭，无异物，料温不超过环境温度 8℃， 统一正规包装 。"],"r":[],"py":"kuihuazirenpo","pi":"khzrp","it":[["呕吐毒素 (mg/kg)","猪料 ≤ 2.5 奶牛料 ≤2.5","超出时由配方评估","是"],["水分%","≤12",">13","是"],["玉米赤霉烯酮 (mg/kg)","猪料 ≤0.6 奶牛料 ≤0.6","超出时由配方评估","是"],["粗灰分%","≤10",">11","是"],["粗纤维%","≤22",">24","否"],["粗脂肪%","≤3.0","—","否"],["粗蛋白质%","≥32","<30","是"],["黄曲霉毒素 B1 （μ g/kg）","猪料 ≤30 奶牛料 ≤30",">30","是"]],"cn":"葵花籽仁粕"},{"n":"赖氨酸渣","c":"5492","e":"CJ Prosin","b":"","p":"标准 P69 · PDF P79","s":["颜色为褐色小粒，具有特有的香味，色泽一致，无酸败，无霉变，无发 热，无结块，无虫蛀，无异味异臭，无异物，料温不超过环境温度 8℃， 统一正规包装."],"r":[],"py":"laiansuanzha","pi":"lasz","it":[["亚硝酸盐 mg/kg","≤15",">15","否"],["水分%","≤8",">10","是"],["粗灰分%","≤5",">6","是"],["粗蛋白质%","≥70","<65","是"],["铵盐","—","—","否"]],"cn":"赖氨酸渣"},{"n":"磷酸二氢钙","c":"4492","e":"Phosphate-Mono Dicalcium","b":"GB 22548；GB/T18823","p":"标准 P96 · PDF P106","s":["* 白色或略带微黄色粉末或颗粒；统一正规包装。"],"r":["参考标准: 《GB 22548 饲料添加剂 磷酸二氢钙》《GB/T18823 饲料检测结果 判定的允许误差》。;"],"py":"linsuanerqinggai","pi":"lseqg","it":[["Solubility in 2% citric acid%枸溶性磷","≥98","<98","否"],["总砷 mg/kg","≤20",">20","是"],["总磷%","≥22","<22","是"],["氟 mg/kg","≤1800",">1800","是"],["水分%","≤4.0",">4.0","是"],["水溶性总磷含量%","≥20","<20","是"],["汞 mg/kg","≤0.1",">0.1","否"],["细度","95%通过 30 目筛，20 目 100%通 过","","是"],["钙%","≥13","<13","是"],["铅 mg/kg","≤30",">30","是"],["铬 mg/kg","≤30",">30","是"],["镉 mg/kg","≤10",">10","是"]],"cn":"磷酸二氢钙"},{"n":"磷酸氢钙","c":"50","e":"","b":"GB 22549；GB/T18823","p":"标准 P92 · PDF P102","s":["* 白色或略带微黄色粉末或颗粒，无臭，微溶于水；统一正规包装。"],"r":["参考标准: 《GB 22549 饲料添加剂 磷酸氢钙》、《GB/T18823 饲料检测结果 判定的允许误差》。;"],"py":"linsuanqinggai","pi":"lsqg","it":[["PH-作为核心料载体","6～7","<6 或>7","是"],["总磷含量-I 型%","≥16.5","<16.0","是"],["总磷含量-II 型%","≥19","<18.5","是"],["总磷含量-III 型%","≥21","<20.5","是"],["枸溶性磷含量-I 型%","≥14","<13.5","是"],["枸溶性磷含量-II 型%","≥16","<15.5","是"],["枸溶性磷含量-III 型%","≥18","<17.5","是"],["氟 mg/kg","≤1800",">1800","是"],["砷 mg/kg","≤20",">20","是"],["细度（粉状）","95%通过 0.5mm 筛，90%通过 2.0mm 筛","不符合标准要求","是"],["细度（颗粒）","90%通过 10 目筛，8 目全通","不符合标准要求","是"],["钙含量-I 型%","≥20","<19.5","是"],["钙含量-II 型%","≥15","<14.5","是"],["钙含量-III 型%","≥14","<13.5","是"],["铅 mg/kg","≤30",">30","是"],["镉 mg/kg","≤10",">10","是"]],"cn":"磷酸氢钙"},{"n":"硫酸钙（石膏）","c":"167","e":"Gypsum","b":"GB/T18823","p":"标准 P94 · PDF P104","s":["* 白色或灰白色粉状，有的含部分碎粒、无掺杂掺假。原厂正规包装，不 得破损，无污染，批准的供应商或生产商，真实有效的生产许可证、批准 文号、检验报告"],"r":["参考标准: 《中华人民共和国兽药典》、《生产商企业标准》、《GB/T18823 饲 料检测结果判定的允许误差》。;"],"py":"liusuangaishigao","pi":"lsgsg","it":[["Ca %","18～25","<18 或>25","是"],["游离水分%","≤21.0",">21.5","是"],["砷 mg/kg","≤5.0",">5.0","是"],["细度","30 目全通，95%通过 40 目","不符合标准要求","是"],["铅 mg/kg","≤10",">10","是"]],"cn":"硫酸钙石膏"},{"n":"硫酸钠（元明粉）","c":"464","e":"","b":"GB/T 6009；GB/T18823","p":"标准 P99 · PDF P109","s":["* 白色细小结晶或粉末，无臭，味苦咸。暴露于空气中易吸湿为含水硫酸 钠。原厂正规包装，不得破损，无污染，批准的供应商或生产商，真实有 效的生产许可证、批准文号、检验报告"],"r":["参考标准: 《GB/T 6009 工业无水硫酸钠》、《生产商企业标准》、 《GB/T18823 饲料检测结果判定的允许误差》。;"],"py":"liusuannayuanmingfen","pi":"lsnymf","it":[["含量(Na SO 计)% 2 4","≥99","<99","是"],["干燥失重%","≤0.2",">0.5","是"],["氯化物(以 Cl-计)%","≤0.35","—","否"],["水不溶物%","≤0.05","—","否"],["砷 mg/kg","≤2.0",">2.0","是"],["铁%","≤0.02","—","否"],["铅 mg/kg","≤10",">10","是"],["镁%","≤0.15","—","否"]],"cn":"硫酸钠元明粉"},{"n":"氯化铵","c":"905","e":"Ammonium Chloride","b":"GB/T18823","p":"标准 P158 · PDF P168","s":["* 无色结晶或白色结晶性粉末。原厂正规包装，不得破损，无污染，批准 的供应商或生产商，真实有效的生产许可证、批准文号、检验报告。"],"r":["参考标准: 《生产商企业标准》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"lvhuaan","pi":"lha","it":[["PH(200g/l 水 溶 液 ， 25℃)","4.0-5.8","<4.0 或>6.0","否"],["含量(以 NH 4 Cl 计)%","≥99.5%","<99.2%","是"],["干燥减量%","≤0.5",">0.5","是"],["砷 mg/kg","≤1.0",">1.0","是"],["铁 mg/kg","≤7.0",">7.0","是"],["镉 mg/kg","≤1.0",">1.0","是"]],"cn":"氯化铵"},{"n":"氯化钾","c":"130","e":"Potasium Chloride 50%","b":"GB 22549；GB/T18823","p":"标准 P93 · PDF P103","s":["* 白色立方结晶或结晶性粉末，有苦咸味。原厂正规包装，不得破损，无 污染，批准的供应商或生产商，真实有效的生产许可证、批准文号、检验 报告"],"r":["参考标准: 《中华人民共和国兽药典》、《生产商企业标准》、《GB/T18823 饲 料检测结果判定的允许误差》。;"],"py":"lvhuajia","pi":"lhj","it":[["2- 硫酸盐(以 SO 计)% 4","≤0.01","","否"],["KCl%","≥50","<50","是"],["水分%","≤2.0",">2.5","是"],["砷 mg/kg","≤5.0",">5.0","是"],["细度","95%通过 20 目","不符合标准要求","否"],["铅 mg/kg","≤10",">10","是"]],"cn":"氯化钾"},{"n":"氯化钠","c":"42","e":"Salt","b":"GB/T23880；GB/T18823","p":"标准 P90 · PDF P100","s":["* 白色细颗粒，无可见外来异物，味咸，无苦涩味无异味；75%湿度时易潮 解结块；统一正规包装。"],"r":["参考标准: 《GB/T23880 饲料添加剂 氯化钠》、《GB/T18823 饲料检测结果判 定的允许误差》。;"],"py":"lvhuana","pi":"lhn","it":[["NaCl%","95.5","<95","是"],["亚硝酸盐 mg/kg","≤2","—","否"],["亚铁氰化钾 mg/kg","≤10","—","否"],["氟 mg/kg","≤2.5",">2.5","是"],["水不溶物含量%","≤0.2","—","否"],["水分%","≤3.2",">3.5","是"],["汞 mg/kg","≤0.1",">0.1","是"],["砷 mg/kg","≤0.5",">0.5","是"],["细度","90%过 20 目，16 目全通","—","否"],["钡 mg/kg","≤15",">15","是"],["铅 mg/kg","≤2.0",">2.0","是"],["镉 mg/kg","≤0.5",">0.5","是"]],"cn":"氯化钠"},{"n":"麦饭石","c":"3063","e":"Medicinal Stone","b":"GB/T18823","p":"标准 P104 · PDF P114","s":["* 天然的无机硅铝酸盐，无臭无味，具有矿物本身自然色泽的细小颗粒或粉 末，色泽稳定一致，无肉眼可见异物、无结块，流动性好。统一正规包装."],"r":["参考标准: 《GB/T18823 饲料检测结果判定的允许误差》。;"],"py":"maifanshi","pi":"mfs","it":[["PH-做核心料载体","6～7.5","<6 或>7.5","是"],["氟 mg/kg","≤400",">400","是"],["水分%","≤1.0",">1.2","是"],["汞 mg/kg","≤0.1",">0.1","是"],["砷 mg/kg","≤10",">10","是"],["细度","全通 30 目筛，95%过 60 目，120 目下<10%","不符合标准要求","是"],["铅 mg/kg","≤15",">15","是"],["镉 mg/kg","≤10",">10","是"]],"cn":"麦饭石"},{"n":"蒙脱石（90）","c":"3125","e":"HSCAS","b":"GB/T 22144；GB/T 18823","p":"标准 P106 · PDF P116","s":["* 天然水合镁铝硅酸盐矿物经烘干和磨细获得的产品，无臭无味，具有矿 物本身自然色泽的细小颗粒或粉末，色泽稳定一致，无肉眼可见异物、无结块， 流动性好。统一正规包装."],"r":["参考标准: 《GB/T 22144 天然矿物质饲料通则》、《GB/T 18823 饲料检测结果判 定的允许误差》。;"],"py":"mengtuoshi","pi":"mts","it":[["PH 值","6-8.5","<6 或>8.5","否"],["吸氨值(mmol/100g)","≥92","<92","是"],["吸蓝量（g/100g）","≥40.5","<40.5","否"],["水分%","≤10.0",">10.3","是"],["砷 mg/kg","≤10",">10","是"],["细度","全通 20 目筛，95%过 30 目，80 目下<10%","不符合标准要求","是"],["蒙脱石含量","≥92","<92","是"],["铅 mg/kg","≤15",">15","是"],["镉 mg/kg","≤1",">1","是"]],"cn":"蒙脱石"},{"n":"蒙脱石-载体用","c":"3125","e":"HSCAS-only for carrier","b":"GB/T 22144；GB/T 18823","p":"标准 P105 · PDF P115","s":["* 天然水合镁铝硅酸盐矿物经烘干和磨细获得的产品，无臭无味，具有矿 物本身自然色泽的细小颗粒或粉末，色泽稳定一致，无肉眼可见异物、无结块， 流动性好。统一正规包装."],"r":["参考标准: 《GB/T 22144 天然矿物质饲料通则》、《GB/T 18823 饲料检测结果判 定的允许误差》。;"],"py":"mengtuoshizaitiyong","pi":"mtszty","it":[["PH 值","6-7.5","<6 或>7.5","否"],["吸氨值(mmol/100g)","≥55","<55","是"],["吸蓝量（g/100g）","≥22","<22","否"],["水分%","≤8.0",">8.3","是"],["砷 mg/kg","≤10",">10","是"],["细度","全通 30 目筛，95%过 60 目，120 目下<10%","不符合标准要求","是"],["蒙脱石含量","≥50","<50","是"],["铅 mg/kg","≤15",">15","是"],["镉 mg/kg","≤1",">1","是"]],"cn":"蒙脱石载体用"},{"n":"面包（饼干）粉","c":"391","e":"Bakery By-Product≦10% FAT","b":"","p":"标准 P83 · PDF P93","s":["浅黄色，粉状，有明显香味，无氧化酸败，无霉变，无发热，无结块，无 虫蛀，无异味异臭，无异物，统一正规包装。"],"r":[],"py":"mianbaobingganfen","pi":"mbbgf","it":[["氯化钠%","—","—","否"],["水分%","≤11",">12","是"],["粗灰分%","≤3.0",">4.0","是"],["粗纤维%","≤2.0",">2.5","否"],["粗脂肪%","≥15","<12","否"],["粗蛋白质%","≥ 8","<7","是"]],"cn":"面包饼干粉"},{"n":"棉籽粕 (棉粕)","c":"112","e":"Cottonseed Meal-dehulled solvent","b":"GB/T 21264-2007","p":"标准 P56 · PDF P66","s":["黄褐色至深褐色，粉状，略带棉籽油味，无霉变，无发热，无结块，无虫 蛀，无异味异臭，无异物，棉绒、棉籽壳 和棉绒尽量少，统一正规包装."],"r":[],"py":"mianzipomianpo","pi":"mzpmp","it":[["呕吐毒素 (mg/kg)","猪料 ≤ 2 奶牛料 ≤2","超出时由配方评估","是"],["水分%","≤12",">13","是"],["玉米赤霉烯酮 (mg/kg)","猪料 ≤0.75 奶牛料 ≤0.75","超出时由配方评估","是"],["粗灰分%","≤7",">9","是"],["粗纤维%","≤14",">16","是"],["粗脂肪%","≤2.0","—","否"],["粗蛋白质%","≥40","<38","是"],["黄曲霉毒素 B1 （μg/kg）","猪料 ≤30 奶牛料 ≤30",">30","是"],["亚硝酸盐 mg/kg","≤15",">15","否"],["游离棉酚 mg/kg","≤1200",">1200","否"],["粗蛋白质%","≥45","<44","是"]],"cn":"棉籽粕棉粕"},{"n":"棉籽油","c":"494","e":"Cottonseed-oil","b":"GB 1537—2019","p":"标准 P3 · PDF P13","s":["新鲜无哈味，浅黄色液体，无酸败异味，无掺杂掺假。"],"r":[],"py":"mianziyou","pi":"mzy","it":[["含皂量%","≦0.01 %","-","否"],["水分%","≤0.2%",">0.3%","是"],["溶剂残留量 mg/kg","不得检出","-","否"],["粗脂肪%","≥99.8%","<99.5%","否"],["过氧化值 mmol/kg","≤5.0 mmol/kg",">6.0 mmol/kg","是"],["酸价 mgKOH/g","≤1 (KOH) mg/g",">1 (KOH) mg/g","是"]],"cn":"棉籽油"},{"n":"米糠","c":"13","e":"Rice Bran-High Fat","b":"NY/T 122-1989","p":"标准 P34 · PDF P44","s":["淡黄灰色粉状，混有少量稻壳和碎米，色泽新鲜一致，无发酵酸败，无发 霉，无发热，无结块，无异味异臭，无生虫，无掺杂，统一正规包装."],"r":[],"py":"mikang","pi":"mk","it":[["六六六 mg/kg","≤0.05",">0.05","否"],["呕吐毒素 ppb","≤800",">800","是"],["水分%","≤13",">14","是"],["滴滴涕 mg/kg","≤0.02",">0.02","否"],["玉米赤霉烯酮 ppb","≤250",">250","是"],["粗灰分%","≤9",">10","是"],["粗纤维%","≤7",">9","否"],["粗脂肪%","≥13","<11","是"],["粗蛋白质%","≥12.0","<11.5","是"],["酸价 mgKOH/g","≤10",">10","否"],["镉 mg/kg","≤1.0",">1.0","否"],["黄曲霉毒素 B1 ppb","≤20",">20","是"]],"cn":"米糠"},{"n":"米糠粕 (脱脂米糠)","c":"53","e":"Rice Bran- Defatted","b":"GB/T 10373-1989","p":"标准 P35 · PDF P45","s":[],"r":[],"py":"mikangpotuozhimikang","pi":"mkptzmk","it":[["呕吐毒素 (mg/kg)","奶牛料 ≤1","超出时由配方评估","是"],["水分%","≤12.5",">13.0","是"],["粗灰分%","≤12.0",">12.5","是"],["粗纤维%","≤10",">12","否"],["粗蛋白质%","≥14","<13","是"],["镉 mg/kg","≤1.0",">1.0","否"],["黄曲霉毒素 B1 （μg/kg）","奶牛料 ≤10","奶牛料 10-20 之间由配方师 评估,大于 20 退货","是"]],"cn":"米糠粕脱脂米糠"},{"n":"米糠油 (精炼油)","c":"4701","e":"Rice Bran oil","b":"GB 19112—2003","p":"标准 P6 · PDF P16","s":["新鲜无哈味，浅黄色液体，具有米糠原油固有的气味和滋味，无酸败异 味，无掺杂掺假。"],"r":[],"py":"mikangyoujinglianyou","pi":"mkyjly","it":[["水分%","≤0.2%",">0.3%","是"],["溶剂残留量 mg/kg","≤20.0 mg/kg","—","否"],["粗脂肪%","≥99.8%","<99.5%","否"],["过氧化值 mmol/kg","≤3.0 mmol/kg",">3.0 mmol/kg","是"],["酸价 mgKOH/g","≤4.0 mgKOH/g",">10.0 mgKOH/g","是"]],"cn":"米糠油精炼油"},{"n":"β-木聚糖酶","c":"8180","e":"β-Xylanase","b":"GB/T18823","p":"标准 P132 · PDF P142","s":["* 产品色泽稳定一致，产自长柄木霉,无肉眼可见异物、无结块，流动性好。 统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"mujutangmei","pi":"mjtm","it":[["β-木聚糖酶（U/kg）","≥40000","<40000","是"],["大肠菌群(个/100g)","≤3000",">3000","是"],["水分%","≤11.0",">11.3","是"],["沙门氏菌(25g 中）","不得检出","检出","是"],["砷（以总砷计 mg/kg）","≤3.0",">3","是"],["铅（以 Pb 计 mg/kg）","≤10.0",">10","是"],["镉（以 Cd 计 mg/kg）","≤0.5",">0.5","是"]],"cn":"木聚糖酶"},{"n":"木薯淀粉","c":"9837","e":"Tapioca Starch","b":"GB/T 29343；GB 2715","p":"标准 P88 · PDF P98","s":["白色或捎带浅黄色的粉末，气味新鲜，无霉变，无酸败，无发热，无结块， 无虫蛀，无异味异臭，无异物，料温不超过环境温度 8℃，统一正规包装."],"r":[],"py":"mushudianfen","pi":"msdf","it":[["PH","5.0~8.0","超出此范围","否"],["二氧化硫 mg/kg","≤30",">30","否"],["斑点/(个/cm2)","≤6.0%",">8.0","否"],["无机砷(以 AS 计)(mg/kg)","≤0.2",">0.2","否"],["水分%","≤14.0",">15.0","是"],["汞 Hg(mg/kg)","≤0.02",">0.02","否"],["淀粉","—","—","否"],["白度(457nm 蓝光反射率)/%","≥89","<86","否"],["粗灰分%","≤0.3",">0.4","是"],["粘度［6%(干物质 计),700cmg,峰值粘度］/BU","≥600","<600","否"],["细度［150μm(100 目)筛通 过率］/%","≥99.5%","<99.0","否"],["蛋白质(干基)(g/100g)","≤0.30%",">0.40","否"],["铅(mg/kg)","≤0.2",">0.2","否"],["镉 Cd(mg/kg)","≤0.1",">0.1","否"]],"cn":"木薯淀粉"},{"n":"木薯干（片、块、粉、颗粒）","c":"347","e":"Tapioca","b":"NY/T 120","p":"标准 P87 · PDF P97","s":["片状、条状或不规则形状。色泽一致，无光泽的白色，气味新鲜，无霉变， 无酸败，无发热，无结块，无虫蛀，无异味异臭，无异物，料温不超过环境温度 8℃，统一正规包装."],"r":[],"py":"mushuganpiankuaifenkeli","pi":"msgpkfkl","it":[["杂质%","≤2.0",">2.0","否"],["水分%","≤13.0",">14.0","是"],["淀粉%","≥65","<65","否"],["粗灰分%","≤5.0",">6.5","是"],["粗纤维%","≤4.0",">5.5","否"]],"cn":"木薯干片块粉颗粒"},{"n":"木薯干全酒精糟","c":"9582","e":"Tapioca- Distillers Cake","b":"","p":"标准 P166 · PDF P176","s":[],"r":[],"py":"mushuganquanjiujingzao","pi":"msgqjjz","it":[["水分%","≤12.5",">13.0","是"],["粗灰分%","≤23.0",">25.0","是"],["粗纤维%","≤23",">25","否"],["粗蛋白质%","≥11.0","<10.0","是"],["黄曲霉毒素 B1 （μg/kg）","奶牛料 ≤10","超出时由配方评估","是"]],"cn":"木薯干全酒精糟"},{"n":"酿酒酵母培养物","c":"91056","e":"YEAST-GRAINS","b":"","p":"标准 P185 · PDF P195","s":["灰褐色或黄褐色，粉状或不规则谷壳状；无发霉结块，具有发酵气味，无异 味。"],"r":["备注: 水分% * ≤12 >13 - 粗蛋白质%* ≥17 <16 - 粗灰分% * ≤12 >13 - 甘露聚糖% * ≥0.5 <0.4 黄曲霉毒素 B1* ≤10 超过时由配方师评 - (μg/kg) 估 玉米赤霉烯酮* ≤0.5 超过时由配方师评 (mg/kg) 估 呕吐毒素 ≤2 超过时由配方师评 *(mg/kg) 估 赭曲霉毒素(μ ≤100 >100 g/kg) T-2 毒素(mg/kg) ≤0.5 >0.5 伏马毒素(mg/kg) ≤60 >60;"],"py":"niangjiujiaomupeiyangwu","pi":"njjmpyw","it":[["T-2 毒素(mg/kg)","≤0.5",">0.5","否"],["伏马毒素(mg/kg)","≤60",">60","否"],["呕吐毒素 (mg/kg)","≤2","超过时由配方师评 估","是"],["水分%","≤12",">13","是"],["玉米赤霉烯酮 (mg/kg)","≤0.5","超过时由配方师评 估","是"],["甘露聚糖%","≥0.5","<0.4","是"],["粗灰分%","≤12",">13","是"],["粗蛋白质%","≥17","<16","是"],["赭曲霉毒素(μ g/kg)","≤100",">100","否"],["黄曲霉毒素 B1 (μg/kg)","≤10","超过时由配方师评 估","是"]],"cn":"酿酒酵母培养物"},{"n":"牛调制乳粉","c":"4249","e":"Milk –baby formula by -product","b":"GB 19644-2010","p":"标准 P45 · PDF P55","s":["白色或乳白色，粉状，特有乳香味，不焦不糊，色泽一致，无酸败，无霉 变，无发热，无结块，无虫蛀，无异味异臭，无异物，统一正规包装."],"r":[],"py":"niutiaozhirufen","pi":"ntzrf","it":[["水分%","≤5",">5","是"],["粗脂肪%","≥11","<10","是"],["粗蛋白质%","≥16.5","<16.5","是"]],"cn":"牛调制乳粉"},{"n":"膨化大豆 (粉)","c":"603","e":"Soybeans-Whole HQ Extruded","b":"SB/T 10453-2007","p":"标准 P62 · PDF P72","s":["颜色为黄色油润状小碎粒，具有较浓的特有香味，色泽一致，无酸败，无 霉变，无发热，无结块，无虫蛀，无异味异臭，无异物，料温不超过环境 温度 8℃，统一正规包装。"],"r":[],"py":"penghuadadoufen","pi":"phddf","it":[["AAD-IDX","≥9","<9","是"],["KOH 蛋白质溶解度%","60～85",">85 或<60","是"],["ivpd","≥5","<5","是"],["呕吐毒素 ppb","≤1000",">1000","是"],["水分%","≤11",">11","是"],["油蛋白","5-9 月份≥53 10 月份-次年 4 月份≥52","<53 <52","是"],["玉米赤霉烯酮 ppb","≤200",">200","是"],["粗灰分%","≤6",">6","是"],["粗纤维%","≤6",">6","是"],["粗脂肪%","≥18","<18","否"],["粗蛋白% 分开时间段定标准","≥35（5-9 月份） ≥34（10 月-次年 4 月份）","<35 <34","否"],["胰蛋白酶抑制因子 TIA mg/g","≤5",">5","否"],["脲酶活性 U/g","≤0.2",">0.2","是"],["黄曲霉毒素 ppb","≤10",">10","是"]],"cn":"膨化大豆粉"},{"n":"膨化大米","c":"5247","e":"Rice-Expanded","b":"","p":"标准 P176 · PDF P186","s":["米白色或灰白色，新鲜，气味正常，无发酵酸败，无发霉，无结块， 无异味异臭，无生虫，无发热，料温不超过环境温度 8℃，无掺杂，统一正规包装"],"r":[],"py":"penghuadami","pi":"phdm","it":[["Gel starch%","≥80","<80","是"],["伏马毒素 ppb","≤3600",">3600","否"],["呕吐毒素 ppb","≤1000",">1000","是"],["水分%","≤12",">12","是"],["淀粉%","≥70","<58","否"],["玉米赤霉烯酮 ppb","≤300",">300","是"],["粗灰分%","≤3",">3","是"],["粗蛋白%","≥7","<7","是"],["赭曲霉毒素 ppb","≤100",">100","是"],["黄曲霉毒素 ppb","≤15",">15","是"]],"cn":"膨化大米"},{"n":"膨化豆粕 Provisoy","c":"910321","e":"","b":"","p":"标准 P53 · PDF P63","s":["浅黄色，粉状，气味有烤熟大豆香，不焦不糊，色泽一致，无酸败，无霉 变，无发热，无结块，无虫蛀，无异味异臭，无异物，料温不超过环境温度 8℃，统 一正规包装"],"r":[],"py":"penghuadoupo","pi":"phdp","it":[["AAD-IDX","≥12.25（天津&宜春） ≥12.5(嘉兴&南宁)","低于平均值 5%时，需要 分析原因","是"],["AW 水活度%","≤0.65",">0.65","否"],["KOH 蛋白质溶解度(%)","≥70","<70","是"],["ivpd","≥9.02（天津&宜春） ≥9.2 (嘉兴&南宁)","<9.02 <9.2","是"],["呕吐毒素 ppb","≤500",">500","是"],["水分%","≤12.5",">13","是"],["玉米赤霉烯酮 ppb","≤200",">200","是"],["粗灰分%","≤7.5",">7.5","是"],["粗纤维%","≤6",">6","是"],["粗脂肪%","≤2.5",">2.5","否"],["粗蛋白质%","≥46","<46（-0.5）等待确认","是"],["脲酶活性","≤0.02",">0.02","是"],["黄曲霉毒素 ppb","≤10",">10","是"]],"cn":"膨化豆粕"},{"n":"膨化羽毛粉","c":"91024","e":"Feather Meal-Ext","b":"","p":"标准 P22 · PDF P32","s":["黄棕色或黄褐色，粉状；气味正常，无焦糊味、变质、结块及异味异嗅， 无霉变，无发热和结块，无生虫，无异物，统一正规包装."],"r":[],"py":"penghuayumaofen","pi":"phymf","it":[["大肠杆菌","不得检出","—","否"],["水分%","≤8",">10","是"],["沙门氏菌(25g 中）","不得检出","—","否"],["粗灰分%","≤3.5",">5","是"],["粗脂肪%","2~5",">6","否"],["粗蛋白质%","≥85","<80","是"],["胃蛋白酶消化率%","≥80","<70","否"],["钙%","≤0.3",">1","否"]],"cn":"膨化羽毛粉"},{"n":"膨化玉米","c":"6770","e":"Corn-Extruded","b":"","p":"标准 P33 · PDF P43","s":["籽粒饱满整齐,色泽新鲜一致,无活虫,无异味异嗅，无发热。统一正规包 装，"],"r":[],"py":"penghuayumi","pi":"phym","it":[["Gel starch%","≥80","< 80","是"],["呕吐毒素 ppb","≤500",">500","是"],["容重（g/L）","300-500","〈300 或者>500","是"],["容重（g/l）","300～500",">500 或<300","是"],["水分%","≤10.0",">12%","是"],["淀粉","≥60","< 60","否"],["玉米赤霉烯酮 ppb","≤250",">250","是"],["粒度","98%通过 20 目筛","粒度不符合时","否"],["粗蛋白质%","≥8.0 ≥7.7（新疆、内蒙）","<8.0 <7.7（新疆、内蒙）","是"],["黄曲霉毒素 ppb","≤10",">10","是"]],"cn":"膨化玉米"},{"n":"膨润土","c":"156","e":"BENTONITE","b":"GB/T 22144；GB/T 18823","p":"标准 P167 · PDF P177","s":["* 以蒙脱石为主要成分的粘土岩—蒙脱石粘土岩，无臭无味，具有矿物本身自 然色泽的细小颗粒或粉末，色泽稳定一致，无肉眼可见异物、无结块，流动性好。 统一正规包装."],"r":["参考标准: 《饲料原料目录》、《GB/T 22144 天然矿物质饲料通则》、《GB/T 18823 饲料检测结果判定的允许误差》。;"],"py":"pengruntu","pi":"prt","it":[["水分%","≤10",">11","是"],["砷 mg/kg","≤10",">10","否"],["细度","全通 30 目筛，95%过 60 目，120 目下<10%","不符合标准要求","否"],["铅 mg/kg","≤15",">15","否"],["镉 mg/kg","≤1",">1","否"]],"cn":"膨润土"},{"n":"喷浆玉米皮","c":"26","e":"Corn Gluten Feed","b":"","p":"标准 P27 · PDF P37","s":["浅黄色至灰黄色粉状，色泽新鲜一致，无发酵酸败，无发霉，无发热，无 结块，无异味异臭，无生虫，无掺杂，统一正规包装。"],"r":[],"py":"penjiangyumipi","pi":"pjymp","it":[["ADF%","≤13",">15","否"],["NDF %","≤45",">50","否"],["T-2 毒素(mg/kg)","≤0.5",">0.5","否"],["伏马毒素(mg/kg)","≤60",">60","否"],["呕吐毒素mg/kg","猪料≤2.5 奶牛料 ≤2.5","超过时由配方评估","是"],["水分%","≤12.0",">12.5","是"],["玉米赤霉烯酮(mg/kg)","猪料≤1.5 奶牛料 ≤1","超出时由配方师评估","是"],["粗灰分%","≤7",">8","是"],["粗纤维%","≤12",">13","否"],["粗蛋白质%","≥17.0","<16.0","是"],["赭曲霉毒素（μg/kg）","≤100",">100","否"],["黄曲霉毒素 B1 （μg/k g）","猪料≤20 奶牛料 ≤10","超出时由配方师评估 奶牛料 10-20 之间由配方 师评估,大于 20 退货","是"]],"cn":"喷浆玉米皮"},{"n":"葡萄糖","c":"808","e":"Glucose","b":"GB/T18823","p":"标准 P123 · PDF P133","s":["* 产品必须由有资质的食品生产企业提供。产品为白色，透亮的细小颗粒，色 泽稳定一致，无肉眼可见异物、无结块，流动性好。统一正规包装。"],"r":["参考标准: 《GB/T18823 饲料检测结果判定的允许误差》。;"],"py":"putaotang","pi":"ptt","it":[["含量","≥98%","<97.8%","是"],["比旋光度","+52.50～+53.00","标准范围以外","是"],["水分%","≤2.0",">2.2","是"]],"cn":"葡萄糖"},{"n":"七水氯化钴 5%","c":"98643","e":"CoCl .7H O 5%","b":"GB/T18823","p":"标准 P115 · PDF P125","s":["* 浅粉色或浅紫色粉末，（有潮解性）。原厂正规包装，不得破损，无污 染，批准的供应商或生产商，真实有效的生产许可证、批准文号、检验报 告。"],"r":["参考标准: 《生产商企业标准》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"qishuilvhuagu","pi":"qslhg","it":[["含量(以 Co 计)%","≥5","<5","是"],["干燥减量%","≤10.0",">10.0","是"],["砷 mg/kg","≤5.0",">5.0","是"],["细度","95%通过 80 目筛，全通 40 目筛","不符合标准要求","是"],["铅 mg/kg","≤10",">10","是"]],"cn":"七水氯化钴"},{"n":"全脂牛乳粉","c":"2218","e":"Milk-whole Powder","b":"GB 19644-2010","p":"标准 P44 · PDF P54","s":["乳白色，特有乳香味，无结块，无焦粒，无破包，无掺假，无异物，统一正 规包装。"],"r":["备注: 粗蛋白按照国标乳粉非脂乳固体计算，非脂乳固体(%)＝100%—脂肪(%)—水 分(%)。 44 嘉吉中国动物营养部原料接收标准;"],"py":"quanzhiniurufen","pi":"qznrf","it":[["水分%","≤5",">5","是"],["粗脂肪%","≥26","<26","是"],["粗蛋白质%","≥23 非脂乳固体的","<23 非脂乳固体的","是"]],"cn":"全脂牛乳粉"},{"n":"乳清蛋白粉","c":"85","e":"Whey-Protein Concentrate 30%","b":"GB 11674-2010","p":"标准 P43 · PDF P53","s":["白色或乳白色，特有乳香味，无结块，无焦粒，无破包，无掺假，无异物， 统一正规包装，进口的必须有中文标识。"],"r":[],"py":"ruqingdanbaifen","pi":"rqdbf","it":[["大肠菌群 MPN/100g","≤40",">40","否"],["总砷 mg/kg","≤1",">1","否"],["无水乳糖","≥36","<36","是"],["氯化钠%","≤7",">7","是"],["水分%","≤6",">6","是"],["沙门氏菌","不得检出","检出","是"],["粗灰分%","≤19",">19","是"],["粗蛋白质%","≥23","<23","是"],["铅 mg/kg","≤1.5",">1.5","否"],["霉菌总数 cfu/g","≤1000",">1000","是"]],"cn":"乳清蛋白粉"},{"n":"石粉 – 粗颗粒","c":"90049","e":"Limestone- COARSE","b":"","p":"标准 P161 · PDF P171","s":["* 浅灰色、灰白色或白色无臭的粉末或呈细粒状；统一正规包装."],"r":[],"py":"shifencukeli","pi":"sfckl","it":[["氟 mg/kg","≤400",">400","是"],["水分%","≤1",">1.2","是"],["汞 mg/kg","≤0.1",">0.1","是"],["盐酸不溶物含量%","≤0.2","—","否"],["砷 mg/kg","≤2",">2","是"],["细度","4mm 筛上物不得超过 5%， 2mm 筛下物不得超过 30%","不符合标准要求","是"],["钙%","34～40","<34 或>40","是"],["铅 mg/kg","≤10",">10","是"],["镉 mg/kg","≤0.75",">0.75","是"]],"cn":"石粉粗颗粒"},{"n":"石粉 (细)","c":"49","e":"Limestone-Fine","b":"","p":"标准 P91 · PDF P101","s":["* 浅灰色、灰白色或白色无臭的粉末或呈细粒状；统一正规包装."],"r":[],"py":"shifenxi","pi":"sfx","it":[["氟 mg/kg","≤400",">400","是"],["水分%","≤1.0",">1.2","是"],["汞 mg/kg","≤0.1",">0.1","是"],["盐酸不溶物含量%","≤0.2","—","否"],["砷 mg/kg","≤2",">2","是"],["细度","30 目全通过，95%过 40 目","不符合标准要求","是"],["钙%","34～40","<34 或>40","是"],["铅 mg/kg","≤10",">10","是"],["镉 mg/kg","≤0.75",">0.75","是"]],"cn":"石粉细"},{"n":"双低菜籽粕","c":"115","e":"CANOLA MEAL-00RMS","b":"NY/T 126-2005","p":"标准 P57 · PDF P67","s":["浅褐色至深褐色，碎片状，不焦不糊，无酸败，无霉变，无发热，无结 块，无虫蛀，无异味异臭，无异物，料温不超过环境温度 8℃，统一正规 包装 。"],"r":[],"py":"shuangdicaizipo","pi":"sdczp","it":[["呕吐毒素 (mg/kg)","猪料 ≤ 2 奶牛料 ≤2","超出时由配方评估","是"],["水分%","≤12.0",">13.0","是"],["玉米赤霉烯酮 (mg/kg)","猪料 ≤0.2 奶牛料 ≤0.2","超出时由配方评估","是"],["硫甙 umol/g","≤75",">75","是"],["粗灰分%","≤8",">9","是"],["粗纤维%","≤12",">14","否"],["粗脂肪%","≤3.0","—","否"],["粗蛋白质%","≥36","<35","是"],["赖氨酸%","≥1.3","<1.3","否"],["黄曲霉毒素 B1 （μg/kg）","猪料 ≤30 奶牛料 ≤30",">30","是"]],"cn":"双低菜籽粕"},{"n":"水解羽毛粉","c":"24","e":"Feather Meal-Hydrolyzed","b":"NY/T 915-2017","p":"标准 P9 · PDF P19","s":["黄棕色或黄褐色，粉状；新鲜的羽毛臊味，无焦糊味、变质、结块及异味 异嗅，无霉变，无发热和结块，无生虫，无异物，统一正规包装."],"r":[],"py":"shuijieyumaofen","pi":"sjymf","it":[["大肠杆菌","不得检出","—","否"],["水分%","≤10",">12","是"],["沙门氏菌(25g 中）","不得检出","—","否"],["粗灰分%","≤5",">5","是"],["粗脂肪%","≦5",">5","否"],["粗蛋白质%","≥80","<78","是"],["胃蛋白酶消化率%","≥75","—","否"],["胱氨酸%","≥3.0","—","否"],["钙%","≤0.3",">1","否"]],"cn":"水解羽毛粉"},{"n":"饲料添加剂 氨基酸锌络合物 10%","c":"6390","e":"","b":"GB/T18823","p":"标准 P118 · PDF P128","s":["* 灰白色至浅黄色粉末，色泽稳定一致，无肉眼可见异物、无结块，流动性 好。统一正规包装."],"r":["参考标准: 《公告2045 饲料添加剂目录》、《生产商企业标准》、《GB/T18823 饲 料检测结果判定的允许误差》。;"],"py":"siliaotianjiajianjisuanxinluohewu","pi":"sltjjajsxlhw","it":[["总氨基酸","≥19%","<18.5%","是"],["水分%","≤8.0%",">8.3%","是"],["砷 mg/kg","≤12",">12","是"],["细度","全通 20 目筛","不符合标准要求","是"],["铅 mg/kg","≤30",">30","是"],["锌(Zn2+)","≥10%","<9.7%","是"],["镉 mg/kg","≤10",">10","是"]],"cn":"饲料添加剂氨基酸锌络合物"},{"n":"饲料添加剂 包膜丁酸钠","c":"97325","e":"SODIUM BUTYRATE","b":"GB/T18823","p":"标准 P171 · PDF P181","s":["* 白色至类白色颗粒，色泽均匀一致。统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"siliaotianjiajibaomodingsuanna","pi":"sltjjbmdsn","it":[["含量","≥30","<29.5","是"],["砷 mg/kg","≤2",">2","否"],["铅 mg/kg","≤10",">10","否"]],"cn":"饲料添加剂包膜丁酸钠"},{"n":"饲料添加剂 吡啶甲酸铬 0.1%","c":"3123","e":"","b":"GB/T18823","p":"标准 P117 · PDF P127","s":["* 浅紫褐色至灰白色粉末（因载体不同及批次差异有关），色泽稳定一致，常 温下稳定，无肉眼可见异物、无结块，流动性好。统一正规包装."],"r":["参考标准: 《公告2045 饲料添加剂目录》、《生产商企业标准》、《GB/T18823 饲 料检测结果判定的允许误差》。;"],"py":"siliaotianjiajibidingjiasuange","pi":"sltjjbdjsg","it":[["吡啶甲酸铬","≥0.85%","<0.82%","是"],["水分%","≤8.0%",">8.3%","是"],["砷 mg/kg","≤4",">4","是"],["细度","全通 30 目筛，90%过 40 目","不符合标准要求","是"],["铅 mg/kg","≤15",">15","是"],["铬(Cr3+)mg/kg","≥0.1%","<0.097%","是"]],"cn":"饲料添加剂吡啶甲酸铬"},{"n":"饲料添加剂 DL-蛋氨酸","c":"559","e":"DL Methionine 98.5%","b":"GB/T17810；GB/T18823","p":"标准 P153 · PDF P163","s":["* 白色或浅灰色结晶或粉末状结晶，手感滑腻，有腥臭味和微弱甜味，近 闻略有巯基化合物特异的刺鼻气味，（易溶于水）。原厂正规包装，不得 破损，无污染，批准的供应商和生产商，真实有效的生产许可证、批准文 号、检验报告。"],"r":["参考标准: 《GB/T17810 DL-蛋氨酸》、《GB/T18823 饲料检测结果判定的允许 误差》。;"],"py":"siliaotianjiajidanansuan","pi":"sltjjdas","it":[["含量（以 DL-蛋氨酸计）%","≥98.5","<98.0","是"],["干燥失重%","≤0.5",">0.7","是"],["氯化物(以 NaCl 计)%","≤0.2",">0.2","是"],["砷 mg/kg","≤2.0",">2.0","是"],["细度","全通 30 目筛","不符合标准要求","是"],["铅 mg/kg","≤20",">20","是"]],"cn":"饲料添加剂蛋氨酸"},{"n":"饲料添加剂 D-泛酸钙（维生素 B ，遍多酸） 3","c":"99917","e":"Pantothenic Acid","b":"GB/T7299；GB/T18823","p":"标准 P146 · PDF P156","s":["* 类白色粉末，无臭味微苦，（易溶于水，易潮解，避免与空气接触，以 免结块与硬化，流动性差，高温、酸及金属盐影响其稳定性）。原厂正规 包装，不得破损，无污染，批准的供应商和生产商，真实有效的生产许可 证、批准文号、检验报告。"],"r":["参考标准: 《GB/T7299 饲料添加剂 D-泛酸钙》、《GB/T18823 饲料检测结果 判定的允许误差》、《生产商企业标准》。;"],"py":"siliaotianjiajifansuangaiweishengsubianduosuan","pi":"sltjjfsgwssbds","it":[["含量（以泛酸钙计）%","98～101","<98 或>101","是"],["干燥失重%","≤5",">5.3","是"],["氮含量（N）%","5.7～6.0","<5.7 或>6.0","是"],["甲醇%","≤0.3","—","否"],["细度","全通 20 目筛","—","是"],["钙含量（Ca）%","8.2～8.6","<8.2 或>8.6","是"],["铅 mg/kg","≤20",">20","是"]],"cn":"饲料添加剂泛酸钙维生素遍多酸"},{"n":"饲料添加剂 甘氨酸铁络合物","c":"98624","e":"","b":"GB/T18823","p":"标准 P121 · PDF P131","s":["* 浅灰色细颗粒，色泽稳定一致。无肉眼可见异物、无结块，流动性好。统一 正规包装."],"r":["参考标准: 《公告2045 饲料添加剂目录》、《生产商企业标准》、《GB/T18823 饲 料检测结果判定的允许误差》。;"],"py":"siliaotianjiajiganansuantieluohewu","pi":"sltjjgastlhw","it":[["三价铁","≤0.5%",">0.5%","是"],["总甘氨酸%","≥21%","<20.5%","是"],["水分%","≤10.0%",">10.4%","是"],["游离甘氨酸","≤1.5%",">1.5%","是"],["甘氨酸铁络合物","≥90%","<88%","是"],["砷 mg/kg","≤5",">5","是"],["铁（Fe2+）","≥17%","<16.5%","是"],["铅 mg/kg","≤20",">20","是"]],"cn":"饲料添加剂甘氨酸铁络合物"},{"n":"饲料添加剂 甘氨酸锌 21%","c":"98634","e":"","b":"GB/T18823","p":"标准 P119 · PDF P129","s":["* 白色结晶或结晶性粉末，色泽稳定一致，易溶于水，无肉眼可见异物、无结 块，流动性好。统一正规包装."],"r":["参考标准: 《公告2045 饲料添加剂目录》、《生产商企业标准》、《GB/T18823 饲 料检测结果判定的允许误差》。;"],"py":"siliaotianjiajiganansuanxin","pi":"sltjjgasx","it":[["总甘氨酸","≥22%","<21%","是"],["水分%","≤5.0%",">5.3%","是"],["游离甘氨酸","≤1.5%",">1.5%","是"],["甘氨酸锌","≥95%","<92%","是"],["砷 mg/kg","≤5",">5","是"],["细度","全通 20 目筛","不符合标准要求","是"],["铅 mg/kg","≤20",">20","是"],["锌(Zn2+)","≥21%","<20%","是"]],"cn":"饲料添加剂甘氨酸锌"},{"n":"饲料添加剂 过瘤胃蛋氨酸 50%","c":"6316","e":"","b":"","p":"标准 P172 · PDF P182","s":["* 安迪苏产品 Metasmart.类白色颗粒。原厂正规包装，不得破损，无污 染，批准的供应商和生产商，真实有效的生产许可证、批准文号、检验报 告。"],"r":[],"py":"siliaotianjiajiguoliuweidanansuan","pi":"sltjjglwdas","it":[["含量%","≥50","<49.5","是"],["氯化物(以 NaCl 计)%","≤0.2",">0.2","否"],["砷 mg/kg","≤2.0",">2.0","否"],["细度","全通 20 目筛","不符合标准要求","否"],["铅 mg/kg","≤10",">10","否"]],"cn":"饲料添加剂过瘤胃蛋氨酸"},{"n":"饲料添加剂 酵母硒 0.2%","c":"98639","e":"","b":"GB/T18823","p":"标准 P120 · PDF P130","s":["* 浅褐色至浅黄色粉末，色泽稳定一致，具有酵母的特殊风味。易霉变，保存 时注意防霉。无肉眼可见异物、无结块，流动性好。统一正规包装."],"r":["参考标准: 《公告2045 饲料添加剂目录》、《生产商企业标准》、《GB/T18823 饲 料检测结果判定的允许误差》。;"],"py":"siliaotianjiajijiaomuxi","pi":"sltjjjmx","it":[["总硒","≥0.2%","<0.19%","是"],["有机硒/总硒","≥98%","<98%","是"],["水分%","≤12.0%",">12.4%","是"],["沙门氏菌(25g 中）","不得检出","检出","是"],["砷 mg/kg","≤10",">10","是"],["铅 mg/kg","≤10",">10","是"]],"cn":"饲料添加剂酵母硒"},{"n":"饲料添加剂 肌醇（生物活素 I， 肌肉糖）","c":"99963","e":"MYOINOSITOL 97%","b":"GB/T23879；GB/T18823","p":"标准 P150 · PDF P160","s":["* 白色细小晶体或白色结晶粉末，无臭略有甜味，（溶于水，水溶液呈中 性，无旋光性，对空气和热、强酸、强碱稳定）。原厂正规包装，不得破 损，无污染，批准的供应商和生产商，真实有效的生产许可证、批准文 号、检验报告。"],"r":["参考标准: 《GB/T23879 饲料添加剂 肌醇》、《GB/T18823 饲料检测结果判定 的允许误差》、《生产商企业标准》。;"],"py":"siliaotianjiajijichunshengwuhuosujiroutang","pi":"sltjjjcswhsjrt","it":[["含量%","≥97","<96","是"],["干燥失重%","≤0.5",">0.6","是"],["灼烧残渣%","≤0.1",">0.1","是"],["砷 mg/kg","≤3.0",">3.0","是"],["细度","全通 20 目筛","—","是"],["铅 mg/kg","≤20",">20","是"]],"cn":"饲料添加剂肌醇生物活素肌肉糖"},{"n":"饲料添加剂 L-抗坏血酸-2-磷酸酯（维生素 C 磷酸酯）","c":"2826","e":"Stay C 35%","b":"GB 7300.201；GB/T18823","p":"标准 P137 · PDF P147","s":["* 类白色或淡黄色粉末，无臭，味微酸，（易溶于水，在光、热、空气中 较稳定）。原厂正规包装，不得破损，无污染，批准的供应商和生产商， 真实有效的生产许可证、批准文号、检验报告。"],"r":["参考标准: 《GB 7300.201 饲料添加剂 第 2 部分 ：维生素及类维生素 L-抗坏 血酸-2-磷酸酯盐》 、《GB/T18823 饲料检测结果判定的允许误差》、《生产商企 业标准》。;"],"py":"siliaotianjiajikanghuaixuesuanlinsuanzhiweishengsulinsuanzhi","pi":"sltjjkhxslszwsslsz","it":[["含量（以 L-抗坏血酸计）%","≥35","<34.5","是"],["干燥失重%","≤8.0",">8.5","是"],["砷 mg/kg","≤2.0",">2.0","是"],["细度","全通 20 目筛","—","是"],["铅 mg/kg","≤10",">10","是"]],"cn":"饲料添加剂抗坏血酸磷酸酯维生素磷酸酯"},{"n":"饲料添加剂 L-赖氨酸硫酸盐 55%","c":"9819","e":"L-Lysine sulfate 55%","b":"GB/T18823；T/CFIAS 3001","p":"标准 P156 · PDF P166","s":["* 浅褐色细小颗粒且稳定一致。原厂正规包装，不得破损，无污染，批准 的供应商和生产商，真实有效的生产许可证、批准文号、检验报告。"],"r":["参考标准: 《GB/T18823 饲料检测结果判定的允许误差》。;"],"py":"siliaotianjiajilaiansuanliusuanyan","pi":"sltjjlaslsy","it":[["含量(以 L-赖氨酸计)%","≥55.0","<54.5","是"],["干燥失重%","≤4.0",">4.2","是"],["砷 mg/kg","≤2.0",">2.0","是"],["细度","90%通过 1.7mm （12 目）试验筛","不符合标准要求","是"],["铅 mg/kg","≤20",">20","是"]],"cn":"饲料添加剂赖氨酸硫酸盐"},{"n":"饲料添加剂 L-赖氨酸盐酸盐 98.5%","c":"560","e":"L-Lysine HCL 78%","b":"GB 34466；GB/T18823","p":"标准 P154 · PDF P164","s":["* 白色或浅褐色粉末，无臭或略有特殊气味，（易溶于水）。原厂正规包 装，不得破损，无污染，批准的供应商和生产商，真实有效的生产许可 证、批准文号、检验报告。"],"r":["参考标准: 《GB 34466 饲料添加剂 L-赖氨酸盐酸盐》《GB/T18823 饲料检测 结果判定的允许误差》。;"],"py":"siliaotianjiajilaiansuanyansuanyan","pi":"sltjjlasysy","it":[["含量(以 L-赖氨酸盐酸盐计)%","≥98.5","<98.0","是"],["干燥失重%","≤1.0",">1.2","是"],["比旋光度","+18～+21.5","—","是"],["砷 mg/kg","≤1.0",">1.0","是"],["细度","全通 20 目筛","不符合标准要求","否"],["铅 mg/kg","≤10",">10","是"],["铵盐（以 NH +计）% 4","≤0.04",">0.04","是"]],"cn":"饲料添加剂赖氨酸盐酸盐"},{"n":"饲料添加剂 氯化胆碱","c":"372","e":"Choline Chlorid 60%","b":"GB 34462；GB/T18823","p":"标准 P136 · PDF P146","s":["* 载体有玉米芯粉、脱脂米糠、稻壳粉。二氧化硅等，颜色因载体不同而 异，（易溶于水，吸收二氧化碳放出胺臭味；对 VA、VK、VB6 等有破坏作 用；添加过量会影响 Ca、P 吸收）。原厂正规包装，不得破损，无污染， 批准的供应商和生产商，真实有效的生产许可证、批准文号、检验报告。"],"r":["参考标准: 《GB 34462 饲料添加剂 氯化胆碱》 、《GB/T18823 饲料检测结果 判定的允许误差》、《生产商企业标准》。;"],"py":"siliaotianjiajilvhuadanjian","pi":"sltjjlhdj","it":[["含量%","≥60","<59","是"],["干燥失重%","≤4.0",">4.5","是"],["总游离胺/氨","≤0.03",">0.03","否"],["氯化物","17.0～18.5","—","否"],["细度","95%过 20 目筛","—","是"],["铅 mg/kg","≤20",">20","是"]],"cn":"饲料添加剂氯化胆碱"},{"n":"饲料添加剂 L-肉碱盐酸盐（肉毒碱， 维生素 Bt）","c":"99965","e":"L-carnitine","b":"GB/T23876；GB/T18823","p":"标准 P151 · PDF P161","s":["* 白色或类白色结晶粉末，微有鱼腥味，（易溶于水，吸湿性极强，久置 易结块，暴露在空气中会潮解直至液化）。原厂正规包装，不得破损，无 污染，批准的供应商和生产商，真实有效的生产许可证、批准文号、检验 报告。"],"r":["参考标准: 《GB/T23876 饲料添加剂 L-肉碱盐酸盐》、《GB/T18823 饲料检测 结果判定的允许误差》、《生产商企业标准》。;"],"py":"siliaotianjiajiroujianyansuanyanroudujianweishengsu","pi":"sltjjrjysyrdjwss","it":[["PH（1%溶液）","2.5～2.9","—","否"],["含量%","98～102","<98 或>102","是"],["干燥失重%","≤0.5",">0.6","是"],["比旋度","—21.3～—23.5","—","否"],["氯化物","17.0～18.5","—","否"],["氰化物","不得检出","—","是"],["灼烧残渣%","≤0.3",">0.3","是"],["砷 mg/kg","≤2.0",">2.0","是"],["细度","全通 20 目筛","—","是"],["铅 mg/kg","≤10",">10","是"]],"cn":"饲料添加剂肉碱盐酸盐肉毒碱维生素"},{"n":"饲料添加剂 L-色氨酸","c":"272","e":"Tryptophan 98%","b":"GB/T25735；GB/T18823","p":"标准 P152 · PDF P162","s":["* 白色至淡黄色粉末，无臭或略有异味，味甜，（略溶于水）。原厂正规 包装，不得破损，无污染，批准的供应商和生产商，真实有效的生产许可 证、批准文号、检验报告。"],"r":["参考标准: 《GB/T25735 L-色氨酸》、《GB/T18823 饲料检测结果判定的允许 误差》。;"],"py":"siliaotianjiajiseansuan","pi":"sltjjsas","it":[["PH","5～7","<5 或>7","是"],["含量（以 L-色氨酸计）%","≥98.0","<97.5","是"],["干燥失重%","≤0.5",">0.7","是"],["比旋光度","-29～-32.8","—","是"],["汞 mg/kg","≤0.1",">0.1","是"],["沙门氏菌(25g 中）","不得检出","—","是"],["砷 mg/kg","≤2.0",">2.0","是"],["细度","全通 30 目筛","不符合标准要求","是"],["铅 mg/kg","≤5.0",">5.0","是"],["镉 mg/kg","≤2.0",">2.0","是"]],"cn":"饲料添加剂色氨酸"},{"n":"饲料添加剂 D-生物素（维生素 H， 辅酶 R）","c":"99923","e":"Biotin 2%","b":"GB/T23180；GB/T18823","p":"标准 P149 · PDF P159","s":["* 白色或微黄色流动性粉末，无臭无味，（难溶于水，在空气中和受热时 均稳定，不易氧化，只有强酸、强碱、甲醛及紫外线处理时才能被破 坏）。原厂正规包装，不得破损，无污染，批准的供应商和生产商，真实 有效的生产许可证、批准文号、检验报告。"],"r":["参考标准: 《GB/T23180 饲料添加剂 2%D-生物素》、《GB/T18823 饲料检测结 果判定的允许误差》、《生产商企业标准》。;"],"py":"siliaotianjiajishengwusuweishengsufumei","pi":"sltjjswswssfm","it":[["含量%","≥2.0","<1.9","是"],["干燥失重%","≤8.0",">8.4","是"],["砷 mg/kg","≤3.0",">3.0","是"],["细度","全通 20 目筛","—","是"],["铅 mg/kg","≤10",">10","是"]],"cn":"饲料添加剂生物素维生素辅酶"},{"n":"饲料添加剂 L-苏氨酸 98.5%","c":"996","e":"L- Threonine 98.5%","b":"GB 7300.101；GB/T18823","p":"标准 P155 · PDF P165","s":["* 白色至浅褐色结晶或结晶性粉末，味微甜，（易溶于水，水溶液无色透 明）。原厂正规包装，不得破损，无污染，批准的供应商和生产商，真实 有效的生产许可证、批准文号、检验报告。"],"r":["参考标准: 《GB 7300.101 饲料添加剂 第 1 部分 ：氨基酸、氨基酸盐及其类 似物 L-苏氨酸》《GB/T18823 饲料检测结果判定的允许误差》。;"],"py":"siliaotianjiajisuansuan","pi":"sltjjsas","it":[["含量(以 L-苏氨酸计)%","≥98.5","<98.0","是"],["干燥失重%","≤1.0",">1.2","是"],["比旋光度","-26～-29","—","是"],["灼烧残渣%","≤0.5",">0.5","是"],["砷 mg/kg","≤1.0",">1.0","是"],["细度","全通 30 目筛","不符合标准要求","否"],["铅 mg/kg","≤10",">10","是"]],"cn":"饲料添加剂苏氨酸"},{"n":"饲料添加剂 甜味剂（糖精钠及载体）","c":"5523","e":"Sweetening Substances","b":"GB/T18823","p":"标准 P124 · PDF P134","s":["* 产品色泽稳定一致，无肉眼可见异物、无结块，流动性好。统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"siliaotianjiajitianweijitangjingnajizaiti","pi":"sltjjtwjtjnjzt","it":[["氟 mg/kg","≤1000",">1000","是"],["水分%","≤15.0",">15.5","是"],["汞 mg/kg","≤0.1",">0.1","是"],["砷 mg/kg","≤3.0",">3.0","是"],["糖精钠含量","≥68%","<67.5%","是"],["铅 mg/kg","≤10.0",">10","是"],["镉 mg/kg","≤0.5",">0.5","是"]],"cn":"饲料添加剂甜味剂糖精钠及载体"},{"n":"饲料添加剂 维生素 D 500 000IU/g","c":"9961","e":"","b":"GB 9840；GB/T18823","p":"标准 P139 · PDF P149","s":["* 米黄色至黄棕色微粒"],"r":["参考标准: 《GB 9840 饲料添加剂 维生素 D3 微粒》 、《GB/T18823 饲料检测 结果判定的允许误差》、《生产商企业标准》。;"],"py":"siliaotianjiajiweishengsu","pi":"sltjjwss","it":[["其他","所用明胶为非牛羊源性原料","—","是"],["含量(以 C H O 计) IU/g 27 44","500 000","<435 000 或>600 000","是"],["干燥减重%","≤5.0",">5.3","是"],["细度","全通 20 目筛","—","是"]],"cn":"饲料添加剂维生素"},{"n":"饲料添加剂 维生素 B 80%（核黄素） 2","c":"99911","e":"","b":"GB/T18823","p":"标准 P143 · PDF P153","s":["* 黄色至棕黄色高流动性、无静电的均匀颗粒，味微苦，（易吸潮，耐 热，在酸性和中性溶液中较稳定，但对碱和光极敏感，应严格避光）。原 厂正规包装，不得破损，无污染，批准的供应商和生产商，真实有效的生 产许可证、批准文号、检验报告。"],"r":["参考标准: 《GB/T18823 饲料检测结果判定的允许误差》、《生产商企业标 准》。;"],"py":"siliaotianjiajiweishengsuhehuangsu","pi":"sltjjwsshhs","it":[["含量(以核黄素计)%","80","<79 或>84","是"],["干燥减重%","≤3.0",">3.0","是"],["砷 mg/kg","≤3.0",">3.0","是"],["细度","90%通过 0.28mm 筛","—","是"],["铅 mg/kg","≤5.0",">5.0","是"]],"cn":"饲料添加剂维生素核黄素"},{"n":"饲料添加剂 维生素 B （氰钴胺）","c":"99915","e":"","b":"GB/T9841；GB/T18823","p":"标准 P145 · PDF P155","s":["* 浅红色至棕色细微粉末，无味，（易溶于水，易被光、强酸、强碱、氧 化剂、还原剂、抗坏血酸、二价铁盐、醛类破坏）。原厂正规包装，不得 破损，无污染，批准的供应商和生产商，真实有效的生产许可证、批准文 号、检验报告。"],"r":["参考标准: 《GB/T9841 饲料添加剂 维生素 B 氰钴胺》、《GB/T18823 饲料检测 12 结果判定的允许误差》、《生产商企业标准》。;"],"py":"siliaotianjiajiweishengsuqingguan","pi":"sltjjwssqga","it":[["含量%","1.0","<0.9 或>1.3","是"],["水分%(以玉米淀粉为载体)%","≤12",">12.4","是"],["水分%(以碳酸钙为载体)%","≤5",">5.3","是"],["砷 mg/kg","≤3.0",">3.0","是"],["细度","全通 20 目筛","—","是"],["铅 mg/kg","≤10",">10","是"]],"cn":"饲料添加剂维生素氰钴胺"},{"n":"饲料添加剂 维生素 B （硝酸硫胺）","c":"99909","e":"","b":"GB/T7296；GB/T18823","p":"标准 P142 · PDF P152","s":["* 白色或微黄色结晶粉末，有微弱特臭，（易溶于沸水，在弱酸性溶液中 较稳定，在中性、强碱或受热情况下易分解，在黑暗干燥条件下不易被空 气氧化）。原厂正规包装，不得破损，无污染，批准的供应商和生产商， 真实有效的生产许可证、批准文号、检验报告。"],"r":["参考标准: 《GB/T7296 饲料添加剂 硝酸硫胺（维生素 B1)》 、《GB/T18823 饲料检测结果判定的允许误差》、《生产商企业标准》。;"],"py":"siliaotianjiajiweishengsuxiaosuanliuan","pi":"sltjjwssxsla","it":[["PH","6.0～7.5","<6.0 或>7.5","是"],["含量%","98～101","<98 或>101","是"],["干燥减重%","≤1.0",">1.5","是"],["氯化物(以 Cl 计)%","≤0.06",">0.06","是"],["灼烧残渣","≤0.1",">0.1","是"],["细度","全通 20 目筛","—","是"],["铅 mg/kg","≤10",">10","是"]],"cn":"饲料添加剂维生素硝酸硫胺"},{"n":"饲料添加剂 维生素 K 50%（亚硫酸氢钠甲萘醌） 3","c":"99907","e":"","b":"GB 7294；GB/T18823","p":"标准 P141 · PDF P151","s":["* 白色无味结晶粉末，（易溶于水，水溶液 PH4.7-7.0，常温下稳定，遇 光易分解，对酸性物质敏感，吸湿后结块，高温分解为甲萘醌后对皮肤有 强刺激）。原厂正规包装，不得破损，无污染，批准的供应商和生产商， 真实有效的生产许可证、批准文号、检验报告。"],"r":["参考标准: 《GB 7294 饲料添加剂 亚硫酸氢钠甲萘醌 维生素 K3》、 《GB/T18823 饲料检测结果判定的允许误差》、《生产商企业标准》。;"],"py":"siliaotianjiajiweishengsuyaliusuanqingnajianaikun","pi":"sltjjwssylsqnjnk","it":[["含量(以甲萘醌计)%","≥50","<49.5","是"],["干燥减重%","≤13",">13","是"],["游离亚硫酸氢钠%","≤5",">5","是"],["砷 mg/kg","≤2",">2","是"],["细度","全通 20 目筛","—","是"],["铅 mg/kg","≤20",">20","是"],["铬 mg/kg","≤50",">50","是"]],"cn":"饲料添加剂维生素亚硫酸氢钠甲萘醌"},{"n":"饲料添加剂 维生素 B （盐酸吡哆醇） 6","c":"99913","e":"","b":"GB 7298；GB/T18823","p":"标准 P144 · PDF P154","s":["* 白色至微黄色结晶性粉末，无臭味酸苦，（易溶于水，怕光）。原厂正 规包装，不得破损，无污染，批准的供应商和生产商，真实有效的生产许 可证、批准文号、检验报告。"],"r":["参考标准: 《GB 7298 饲料添加剂 维生素 B6（盐酸吡哆醇）》、《GB/T18823 饲料检测结果判定的允许误差》、《生产商企业标准》。;"],"py":"siliaotianjiajiweishengsuyansuanbiduochun","pi":"sltjjwssysbdc","it":[["含量%","98～101","<98 或>101","是"],["干燥减重%","≤0.5",">0.5","是"],["细度","全通 20 目筛","—","是"],["铅 mg/kg","≤10",">10","是"]],"cn":"饲料添加剂维生素盐酸吡哆醇"},{"n":"饲料添加剂 维生素 A 乙酸酯 500 000IU/g","c":"9960","e":"","b":"GB/T7292；GB/T18823","p":"标准 P138 · PDF P148","s":["* 黄色至棕褐色细颗粒，（易吸潮）。原厂正规包装，不得破损，无污 染，批准的供应商和生产商，真实有效的生产许可证、批准文号、检验报 告。"],"r":["参考标准: 《GB/T7292 饲料添加剂 维生素 A 乙酸酯》、《GB/T18823 饲料检 测结果判定的允许误差》、《生产商企业标准》。;"],"py":"siliaotianjiajiweishengsuyisuanzhi","pi":"sltjjwssysz","it":[["其他","所用明胶为非牛羊源性原料","—","是"],["含量(以 C H O 计) IU/g 22 32 2","500 000","<450 000 或>600 000","是"],["干燥减重%","≤5.0",">5.3","是"],["细度","全通 20 目筛","—","是"]],"cn":"饲料添加剂维生素乙酸酯"},{"n":"饲料添加剂 维生素 E 乙酸酯（DL-α-生育酚醋酸酯）50%","c":"9962","e":"","b":"GB 7293；GB/T18823","p":"标准 P140 · PDF P150","s":["* 类白色或淡黄色粉末或颗粒，（不溶于水，易吸潮）。原厂正规包装， 不得破损，无污染，批准的供应商和生产商，真实有效的生产许可证、批 准文号、检验报告。"],"r":["参考标准: 《GB 7293 饲料添加剂 维生素 E 乙酸酯》 、《GB/T18823 饲料检 测结果判定的允许误差》、《生产商企业标准》。;"],"py":"siliaotianjiajiweishengsuyisuanzhishengyufencusuanzhi","pi":"sltjjwssyszsyfcsz","it":[["含量(以 C H O 计)% 31 52 3","≥50%","<49.5%","是"],["干燥减重%","≤5.0",">5.3","是"],["细度","90% 通过 20 目 筛","—","是"]],"cn":"饲料添加剂维生素乙酸酯生育酚醋酸酯"},{"n":"饲料添加剂 香味剂","c":"97300","e":"Flavouring Substances","b":"GB/T18823","p":"标准 P125 · PDF P135","s":["* 产品色泽稳定一致，有浓郁的香味，无肉眼可见异物、无结块，流动性好。 统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"siliaotianjiajixiangweiji","pi":"sltjjxwj","it":[["Y-壬内酯","≥0.8%","<0.8%","是"],["乙基香兰素","≥0.8%","<0.8%","是"],["乙基麦芽酚","≥0.5%","<0.5%","是"],["水分%","≤10.0",">10.3","是"],["汞 mg/kg","≤0.1",">0.1","是"],["沙门氏菌(25g 中）","不得检出","检出","是"],["砷 mg/kg","≤3.0",">3","是"],["细菌总数(CFU/g)","≤2×109个",">2×109","是"],["铅 mg/kg","≤10.0",">10","是"],["镉 mg/kg","≤0.5",">0.5","是"]],"cn":"饲料添加剂香味剂"},{"n":"饲料添加剂 缬氨酸 98%","c":"9872","e":"L-Valine 98%","b":"GB/T18823","p":"标准 P173 · PDF P183","s":["* 白色、淡黄色或黄色结晶或结晶状粉末，无臭，味微甜而后苦。原厂正 规包装，不得破损，无污染，批准的供应商和生产商，真实有效的生产许 可证、批准文号、检验报告。"],"r":["参考标准: 《GB/T18823 饲料检测结果判定的允许误差》。;"],"py":"siliaotianjiajixieansuan","pi":"sltjjxas","it":[["含量%","≥98","<97.5","是"],["干燥失重%","≤1.5",">1.7","否"],["砷 mg/kg","≤1.0",">1.0","否"],["细度","95%通 20 目筛","不符合标准要求","否"],["铅 mg/kg","≤10",">10","否"]],"cn":"饲料添加剂缬氨酸"},{"n":"饲料添加剂 烟酰胺（尼克酰胺，3-吡啶甲酰胺）","c":"99919","e":"Niacin 99%","b":"GB 7301；GB/T18823","p":"标准 P147 · PDF P157","s":["* 白色粉末，几乎无臭，味苦，（易溶于水，易与维生素 C 形成复合物， 使得复合维生素预混剂结块）。原厂正规包装，不得破损，无污染，批准 的供应商和生产商，真实有效的生产许可证、批准文号、检验报告。"],"r":["参考标准: 《GB 7301 饲料添加剂 烟酰胺》，《GB/T18823 饲料检测结果判定 的允许误差》、《生产商企业标准》。;"],"py":"siliaotianjiajiyanxianannikexiananbidingjiaxianan","pi":"sltjjyxankxabdjxa","it":[["PH（10%溶液）","5.5～7.5","<5.5 或>7.5","是"],["含量%","≥99","<98.5","是"],["干燥失重%","≤0.5",">0.5","是"],["灼烧残渣","≤0.1",">0.1","是"],["细度","全通 20 目筛","—","是"],["铅 mg/kg","≤20",">20","是"]],"cn":"饲料添加剂烟酰胺尼克酰胺吡啶甲酰胺"},{"n":"饲料添加剂 叶酸（蝶酸谷氨酸）","c":"99921","e":"Folic Acid","b":"GB 7302；GB/T18823","p":"标准 P148 · PDF P158","s":["* 黄色或橙黄色粉末，无臭无味，（不溶于水）。原厂正规包装，不得破 损，无污染，批准的供应商和生产商，真实有效的生产许可证、批准文 号、检验报告。"],"r":["参考标准: 、《GB/T18823 饲料检测结果判定的允许误差》、《生产商企业标 准》。;"],"py":"siliaotianjiajiyesuandiesuanguansuan","pi":"sltjjysdsgas","it":[["含量%","95～102","<95 或>102","是"],["干燥失重%","≤8.5",">8.8","是"],["灼烧残渣","≤0.5",">0.5","是"],["细度","全通 20 目筛","—","是"]],"cn":"饲料添加剂叶酸蝶酸谷氨酸"},{"n":"饲料添加剂 乙氧基喹啉（含量≥95%，液体状）","c":"98402","e":"","b":"","p":"标准 P160 · PDF P170","s":["* 黄色至褐色粘稠液体，在光、空气中放置色泽逐渐转深，低温贮存则易 成膏状物，稍有特殊气味。原厂正规桶装包装，不得破损或桶盖不严现 象，无污染，批准的供应商和生产商，真实有效的生产许可证、批准文 号、检验报告。"],"r":["参考标准: 《HG 3694 饲料级 乙氧基喹（乙氧基喹啉）》;"],"py":"siliaotianjiajiyiyangjikuilinhanliangyetizhuang","pi":"sltjjyyjklhlytz","it":[["乙氧基喹啉(以 C14H19NO 计)%","≥95","<94","是"],["灼烧残渣含量%","≤0.2",">0.3","否"],["砷 mg/kg","≤2",">2","是"],["铅 mg/kg","≤10",">10","是"]],"cn":"饲料添加剂乙氧基喹啉含量液体状"},{"n":"饲料原料 小麦麸[麸皮]","c":"10","e":"Wheat Bran BY PRODUCT 35-42% NDF","b":"NY/T 119-2021","p":"标准 P79 · PDF P89","s":["色泽红褐或淡褐，新鲜一致；具有清新的特殊的香甜味并作为重要的感官指 标，色泽新鲜一致，无发酵酸败，无发霉，无发热，无结块，无异味异臭， 无生虫，无掺杂，统一正规包装。"],"r":["备注: 冬季标准执行时间 北方 10 月至第二年 3 月底，南方 11 月至第二年 2 月底。 北方—包括以下工厂 抚顺、哈尔滨、包头、廊坊、天津、济宁、泰安、烟台、开 封、郑州、杨凌 南方— 包括以下工厂 长沙、重庆、CFN 南宁、CPN 南宁、汉川、昆明、大肚、合 肥、嘉兴、佛山、漳州、宜春、阳江。 79 嘉吉中国动物营养部原料接收标准;"],"py":"siliaoyuanliaoxiaomaifufupi","pi":"slylxmffp","it":[["ADF%","≤13",">15","否"],["NDF%","≤40",">44","否"],["T-2 毒素(mg/kg)","≤0.5",">0.5","否"],["呕吐毒素(mg/kg)","≤3","超过时由配方师评估","是"],["水分%","≤13",">14","是"],["水分%（分项标准）","冬季标准 ≤13.5","冬季标准 >14.0","否"],["玉米赤霉烯酮(mg/kg)","≤0.5",">1","是"],["粗灰分%","≤6.0",">7.0","是"],["粗纤维%","≤12.0",">12.0","否"],["粗蛋白质%","≥15.0","<14.5","否"],["赭曲霉毒素（μg/kg）","≤100",">100","否"],["黄曲霉毒素 B1 （μg/kg）","猪料 ≤20； 奶牛料 ≤10",">30 超出时由配方评估","是"]],"cn":"饲料原料小麦麸麸皮"},{"n":"饲料原料 玉米","c":"3","e":"Corn-fine ground","b":"GB/T 17890-2008","p":"标准 P24 · PDF P34","s":["籽粒饱满整齐,色泽新鲜一致,无活虫,无异味异嗅，无化学物质（尤其是 薰蒸药品），无发热, 统一正规包装。"],"r":["备注: 超出标准部分与 > 14.5(各地区 ≤14.0(4-9 月) 采购协商处理， 根据气候调整) 按照 1 1 扣款 （注意 由于广 东广西和福建气 水分%* 候条件特殊，此 冬季 （10 月至次年3 月底） ≤ > 15.0(各地区 三省的夏季为 2 14.5(各地区调整) 根据气候调整) 月 1 日—10 月 30 日，冬季为 11 月 1 日—1 月 31 日） 杂质%* ≤1.0 > 2.0 - 猪料 超出由配方 黄曲霉毒素 B1* 猪料 ≤20 评估 - 奶牛料 10-20 之间 （μg/kg） 奶牛料 ≤10 由配方师评估,大于 20 退货 赭曲霉毒素 ≤100 >100 （μg/kg） 玉米赤霉烯酮 猪料 ≤0.25 >0.25 *(mg/kg) 奶牛料 ≤0.8 - 呕吐毒素* 超过时由配方 仔猪（母猪）≤0.5 (mg/kg) 师评估 其他猪 ≤1 T-2 毒素(mg/kg) ≤0.5 >0.5 伏马毒素(mg/kg) ≤60 >60 霉变率% * ≤2.0 >2.0 - 亚硝酸盐 mg/kg ≤10 >10 - 脂肪酸值 - （KOH） ≤60 >75 （mg/100g） 一级≤5.0，二级 - 不完善粒% * ≥8 ≤6.5，三级≤8.0. 粗蛋白质% ≥7.5 < 6.8 - 一级≥710，二级 - 容重（g/l） 低于三级退货 ≥685，三级≥660，;","备注: 由于各地气候环境，原料来源，生产条件不同，饲料原料 玉米的理化指标 为推荐的标准。我们鼓励各区域根据当地的实际情况制定符合实际的区域标准 ◆原料名称 饲料原料 玉米 代号 94003 (Corn-fine ground) National 教槽猪料专用 （每季度检测一次脂肪酸值） GB/T 17890-2008 项目 推荐合同及验收标准 推荐拒收标准 ≤14（4-9 月） >14.5（4-9 月） *水分% ≤14.5（其他月） >15（其他月） ≥7.5 <7.5 *粗蛋白% ≥7.2（新疆、内蒙） <7.2（新疆、内蒙） *Fiber% ≤2.5 >2.5 *Ash% ≤2.0 >2.0 *Starch% ≥60 <60 *黄曲霉毒素 ppb ≤10 >10 *玉米赤霉烯酮 ppb ≤250 >250 *呕吐毒素 ppb ≤500 >500 *霉变率% ≤1 >1 *不完善粒% ≤4 >4 *杂质% ≤1 >1 *伏马毒素 ppb ≤2500 >2500 *T2 毒素 ppb ≤500 >500 *赭曲霉毒素 ppb ≤50 >50 *容重（g/l） ≥710 <710 *脂肪酸值（KOH） ≤60 >60 （mg/100g） 亚硝酸盐（mg/kg） ≤10 >10;"],"py":"siliaoyuanliaoyumi","pi":"slylym","it":[["T-2 毒素(mg/kg)","≤0.5",">0.5","否"],["不完善粒%","一级≤5.0，二级","≥8","是"],["不完善粒%","一级≤5.0，二级 ≤6.5，三级≤8.0.","≥8","是"],["不完善粒%","≤6.5，三级≤8.0.","≥8","是"],["亚硝酸盐 mg/kg","≤10",">10","否"],["伏马毒素(mg/kg)","≤60",">60","否"],["呕吐毒素 (mg/kg)","奶牛料 ≤0.8 仔猪（母猪）≤0.5 其他猪 ≤1","超过时由配方 师评估","是"],["容重（g/l）","一级≥710，二级 ≥685，三级≥660，","低于三级退货","否"],["杂质%","≤1.0","> 2.0","是"],["水分%（冬季标准）","冬季（10月至次年3月底）≤14.5（各地区调整）",">15.0（各地区根据气候调整）","是"],["水分%（分项标准）","≤14.0(4-9 月)","> 14.5(各地区 根据气候调整)","否"],["玉米赤霉烯酮 (mg/kg)","猪料 ≤0.25",">0.25","是"],["粗蛋白质%","≥7.5","< 6.8","否"],["脂肪酸值 （KOH） （mg/100g）","≤60",">75","否"],["赭曲霉毒素 （μg/kg）","≤100",">100","否"],["霉变率%","≤2.0",">2.0","是"],["黄曲霉毒素B1（μg/kg）","猪料≤20；奶牛料≤10","猪料超出由配方评估；奶牛料10-20由配方师评估，>20退货","是"],["Ash%","≤2.0",">2.0","是"],["Fiber%","≤2.5",">2.5","是"],["Starch%","≥60","<60","是"],["T2 毒素 ppb","≤500",">500","是"],["不完善粒%","≤4",">4","是"],["亚硝酸盐（mg/kg）","≤10",">10","否"],["伏马毒素 ppb","≤2500",">2500","是"],["呕吐毒素 ppb","≤500",">500","是"],["容重（g/l）","≥710","<710","是"],["杂质%","≤1",">1","是"],["水分%","≤14（4-9 月） ≤14.5（其他月）",">14.5（4-9 月） >15（其他月）","是"],["玉米赤霉烯酮 ppb","≤250",">250","是"],["粗蛋白%","≥7.5 ≥7.2（新疆、内蒙）","<7.5 <7.2（新疆、内蒙）","是"],["脂肪酸值（KOH） （mg/100g）","≤60",">60","是"],["赭曲霉毒素 ppb","≤50",">50","是"],["霉变率%","≤1",">1","是"],["黄曲霉毒素 ppb","≤10",">10","是"]],"cn":"饲料原料玉米"},{"n":"碎米","c":"515","e":"Rice -Broken","b":"NY/T 212-2021","p":"标准 P37 · PDF P47","s":["呈碎籽粒状、白色，有米的香味，无发酵、无霉变、无结块、无哈喇味及 其他异味。不得掺入饲料原料碎米以外的物质。统一正规包装。"],"r":[],"py":"suimi","pi":"sm","it":[["CADF%","≤1.5",">1.5","否"],["CNDF%","≤2",">2","否"],["Starch%","≥70","<70","是"],["伏马毒素 ppb","≤2500",">2500","是"],["呕吐毒素 ppb","≤1000",">1000","是"],["水分%","≤14（4-9 月） ≤14.5（其他月）",">14.5（4-9 月） >15.0（其他月）","是"],["玉米赤霉烯酮 ppb","≤300",">300","是"],["粗灰分%","≤3",">3","是"],["粗蛋白%","≥6","<6","是"],["赭曲霉毒素 ppb","≤50",">50","是"],["黄曲霉毒素 ppb","≤10",">10","是"]],"cn":"碎米"},{"n":"碳酸氢钠（小苏打）","c":"393","e":"Sodium Bicarbonate","b":"GB/T18823；HG/T3972","p":"标准 P98 · PDF P108","s":["* 白色结晶粉末，无味，略带吸湿性，易溶于水。原厂正规包装，不得破 损，无污染，批准的供应商或生产商，真实有效的生产许可证、批准文 号、检验报告"],"r":["参考标准: 《HG/T3972 饲料级 碳酸氢钠》、《GB/T18823 饲料检测结果判定的 允许误差》。;"],"py":"tansuanqingnaxiaosuda","pi":"tsqnxsd","it":[["PH(10g/L 水溶液)","≤8.6",">8.6","是"],["干燥失重%","≤0.2",">0.5","是"],["总碱量(NaHCO 计)% 3","≥99","<99","是"],["澄清度","澄清","—","是"],["砷 mg/kg","≤1.0",">1.0","是"],["铅 mg/kg","≤5.0",">5.0","是"],["镉 mg/kg","≤2.0",">2.0","是"]],"cn":"碳酸氢钠小苏打"},{"n":"甜菜粕颗粒","c":"39","e":"Beet Pulp_dry","b":"","p":"标准 P54 · PDF P64","s":["包装和运输 统一包装，无污染，无活虫,无发酵、霉变、结块及异味 异嗅，无化学物质（尤其是薰蒸药品），无发热, 统一正规包装."],"r":[],"py":"tiancaipokeli","pi":"tcpkl","it":[["NDF%","≥30","<30","是"],["水分%","≤12.0",">13.5","是"],["粗灰分%","≤6",">8","是"],["粗蛋白质%","≥10","<9","否"]],"cn":"甜菜粕颗粒"},{"n":"甜菜糖蜜","c":"426","e":"Beet-Standard Molasses","b":"NY/T 4123-2022","p":"标准 P41 · PDF P51","s":["深褐色粘稠状液体，具有浓烈的焦糖香味，无发酵，无异味异臭，无异物。"],"r":[],"py":"tiancaitangmi","pi":"tctm","it":[["分% 加水稀释","≤9.6",">9.6","是"],["度 加水稀释","≥65","<60","是"],["总氮%","≤3.0",">3.0","否"],["总糖 % 加水稀释","≥36","<36","否"],["折射锤 纯糖蜜","≥80","<75","否"],["杂质%","40 目筛全通","40 目筛有筛上物","否"],["水分% 加水稀释","≤35",">40","否"],["甜菜碱%","≥2.8","<2.8","否"],["粗灰 纯糖蜜","≤12",">12","否"],["纯度%","≥58","<58","否"],["纯糖蜜 总糖 %","≥45","<45","否"],["纯糖蜜 水分%","≤25",">25","否"]],"cn":"甜菜糖蜜"},{"n":"天然叶黄素（源自万寿菊）","c":"98895","e":"","b":"GB/T18823","p":"标准 P134 · PDF P144","s":["* 产品色泽稳定一致，无肉眼可见异物、无结块，流动性好。统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"tianranyehuangsuyuanziwanshouju","pi":"tryhsyzwsj","it":[["天然叶黄素（源自万寿菊 g/KG）","≥20.0","<20.0","是"],["水分%","≤8.0",">8.3","是"],["砷 mg/kg","≤3.0",">3","是"],["铅 mg/kg","≤10.0",">10","是"]],"cn":"天然叶黄素源自万寿菊"},{"n":"脱酚棉籽蛋白","c":"10240","e":"","b":"DB43/T 885-2014","p":"标准 P49 · PDF P59","s":["金黄色或淡黄色碎片或粉末状，色泽均匀一致，无发酵、霉变、结块及异 味，无生虫，料温不超过环境温度 8℃，统一正规包装."],"r":[],"py":"tuofenmianzidanbai","pi":"tfmzdb","it":[["亚硝酸盐 mg/kg","≤15",">15","否"],["杂质%","≤1",">2","是"],["氨基酸占粗蛋白比例%","≥88","<88","否"],["水分%","≤11",">11","是"],["游离棉酚 mg/kg","≤400",">400","是"],["粗灰分%","≤9",">9","是"],["粗纤维%","≤10",">10","是"],["粗脂肪%","≤2.0","","否"],["粗蛋白质%","≥50","<48","是"]],"cn":"脱酚棉籽蛋白"},{"n":"豌豆粉浆蛋白粉","c":"6410","e":"Pea Protein","b":"","p":"标准 P71 · PDF P81","s":["白色细粉状，气味新鲜，无霉变，无酸败，无发热，无结块，无虫蛀，无 异味异臭，无异物，料温不超过环境温度 8℃，统一正规包装."],"r":[],"py":"wandoufenjiangdanbaifen","pi":"wdfjdbf","it":[["KOH","70~85","<70 或>85","否"],["亚硝酸盐 mg/kg","≤15",">15","否"],["水分%","≤12.0","<12.5","是"],["粗灰分%","≤6.0",">7.0","是"],["粗纤维%","≤5",">7","是"],["粗蛋白质%","≥42.0","<41.0","是"],["脲酶活性","0.05~0.3","<0.05 或>0.3","否"]],"cn":"豌豆粉浆蛋白粉"},{"n":"微生物（枯草芽孢杆菌、地衣芽孢杆菌）","c":"5286","e":"Bacillus licheniformis\\ Bacillus subtilis","b":"GB/T18823","p":"标准 P133 · PDF P143","s":["* 产品色泽稳定一致，本品由枯草芽孢杆菌喷雾干燥孢子、地衣芽孢杆菌喷雾 干燥孢子加载体组成,无肉眼可见异物、无结块，流动性好。统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"weishengwukucaoyabaoganjundiyiyabaoganjun","pi":"wswkcybgjdyybgj","it":[["地衣芽孢杆菌(孢子/克)",">1.6X109","不符合标准","是"],["枯草芽孢杆菌(孢子/克)",">1.6X109","不符合标准","是"],["水分%","≤0.5%",">0.5%","是"],["灰分","<99.0%",">99.0%","是"]],"cn":"微生物枯草芽孢杆菌地衣芽孢杆菌"},{"n":"五水硫酸铜 25%","c":"478","e":"CuSO .5H O 25%","b":"GB 34459；GB/T18823","p":"标准 P101 · PDF P111","s":["* 蓝色或浅蓝色细小颗粒或粉末，无臭。原厂正规包装，不得破损，无污 染，批准的供应商或生产商，真实有效的生产许可证、批准文号、检验报 告。"],"r":["参考标准: 《GB 34459 饲料添加剂 硫酸铜》，《生产商企业标准》、 《GB/T18823 饲料检测结果判定的允许误差》。;"],"py":"wushuiliusuantong","pi":"wslst","it":[["含量(以 Cu 计)%","≥25","<25","是"],["水不溶物%","≤0.2",">0.2","是"],["砷 mg/kg","≤4.0",">4.0","是"],["细度","95%通过 800μm（24 目）","不符合标准要求","否"],["铅 mg/kg","≤5",">5","是"]],"cn":"五水硫酸铜"},{"n":"小麦","c":"9","e":"Wheat-Ground 8-14% NDF","b":"GB 2715；NY/T 117-2021","p":"标准 P78 · PDF P88","s":["籽粒整齐，色泽新鲜一致, 手感凉爽，具特殊甜味，无活虫,无异味异嗅，无 化学物质（尤其是薰蒸药品），无发热，无黑穗病颗粒, 统一正规包装."],"r":[],"py":"xiaomai","pi":"xm","it":[["不完善粒%","≤5.0","> 6.0","是"],["六六六 mg/kg","≤0.05",">0.05","否"],["呕吐毒素 (mg/kg)","猪料 ≤ 1.2 奶牛料 ≤1.2","超出时由配方评估","是"],["容重（g/l）","≥ 750","< 710","否"],["杂质%","≤ 1.0","> 2.0","是"],["水分%","≤13.0","> 13.5","是"],["滴滴涕 mg/kg","≤0.02",">0.02","否"],["玉米赤霉烯酮 (mg/kg)","猪料 ≤0.5 奶牛料 ≤0.5","超出时由配方评估","是"],["粗灰分%","≤2.0",">3.0","是"],["粗纤维%","≤3.0","> 3.5","否"],["粗蛋白质%","≥12.0","< 10.0","是"],["霉变率%","≤2.0","> 2.0","是"],["黄曲霉毒素 B1 （μg/kg）","猪料 ≤20 奶牛料 ≤20","超出时由配方评估","是"]],"cn":"小麦"},{"n":"小麦次粉","c":"11","e":"Wheat Midds BY-PRODUCT 27-34% NDF","b":"NY/T 211-92","p":"标准 P80 · PDF P90","s":["浅灰色，细粉状，色泽新鲜一致，无发酵酸败，无发霉，无发热，无结块， 无异味异臭，无生虫，无掺杂，统一正规包装."],"r":["备注: 冬季标准执行时间 北方 10 月至第二年 3 月底，南方 11 月至第二年 2 月底。 北方—包括以下工厂 抚顺、哈尔滨、包头、廊坊、天津、济宁、泰安、烟台、开 封、郑州、杨凌 南方— 包括以下工厂 长沙、重庆、CFN 南宁、CPN 南宁、汉川、昆明、大肚、合 肥、嘉兴、佛山、漳州、宜春、阳江。 ⚫ NDF 指标影响小麦次粉质量，当差异过大时需要配方评估 80 嘉吉中国动物营养部原料接收标准;","备注: 冬季标准执行时间 北方 10 月至第二年 3 月底，南方 11 月至第二年 2 月底。 北方—包括以下工厂 抚顺、哈尔滨、包头、廊坊、天津、济宁、泰安、烟台、开 封、郑州、杨凌 南方— 包括以下工厂 长沙、重庆、CFN 南宁、CPN 南宁、汉川、昆明、大肚、合 肥、嘉兴、佛山、漳州、宜春、阳江。 ⚫ NDF 指标影响小麦次粉质量，当差异过大时需要配方评估 85 嘉吉中国动物营养部原料接收标准;"],"py":"xiaomaicifen","pi":"xmcf","it":[["ADF%","≤10",">11","否"],["NDF%","27-32 之间",">34","否"],["亚硝酸盐 mg/kg","≤15",">15","否"],["呕吐毒素 (mg/kg)","≤3","超过时由配方评估","是"],["水分%","≤13",">14","是"],["水分%（分项标准）","冬季标准 ≤13.5","冬季标准 >14.0","否"],["淀粉","—","—","否"],["玉米赤霉烯酮 (mg/kg)","≤0.5",">1","是"],["粗灰分%","≤4.0",">4.5","是"],["粗纤维%","≤7.5",">8.5","是"],["粗蛋白质%","≥14","<13","否"],["黄曲霉毒素 B1 （μg/kg）","猪料≤20 奶牛料 ≤15","超出时由配方师评估","是"],["ADF%","≤8.0",">9.0","否"],["NDF%","≤27",">29","否"],["T-2 毒素(mg/kg)","≤0.5",">0.5","否"],["玉米赤霉烯酮(mg/kg)","≤0.5",">1","是"],["粗灰分%","≤3.5",">4.0","是"],["粗纤维%","≤5.5",">6.5","是"],["粗蛋白质%","≥13","<12","否"],["赭曲霉毒素（μg/kg）","≤100",">100","否"],["黄曲霉毒素 B1 （μg/kg）","猪料 ≤20 奶牛料 ≤10",">30 奶牛料 10-20 之间由配方师评估,大 于 20 退货","是"]],"cn":"小麦次粉"},{"n":"小麦粉[面粉] - 标准粉 原料","c":"55","e":"Wheat Flour <4% NDF","b":"GB/T 1355-2021","p":"标准 P81 · PDF P91","s":["白色细粉状，气味新鲜，无霉变，无酸败，无发热，无结块，无虫蛀，无异 味异臭，无异物，料温不超过环境温度 8℃，统一正规包装."],"r":[],"py":"xiaomaifenmianfenbiaozhunfenyuanliao","pi":"xmfmfbzfyl","it":[["ADF%","≤2.0",">2.5","否"],["NDF%","≤6.0",">7.0","否"],["呕吐毒素 (mg/kg)","≤3","超过时由配方评估","是"],["水分%","≤13.5",">14.5","是"],["淀粉","—","—","否"],["玉米赤霉烯酮(mg/kg)","≤0.5",">1","是"],["粗灰分%","≤1.1",">1.2","是"],["粗纤维%","≤1.5",">2.0","否"],["粗蛋白质%","≥12.0","<11.0","否"],["面筋量（以湿重计）","≥26.0","<24.0","否"],["黄曲霉毒素 B1 （μg/kg）","猪料≤20 奶牛料 ≤15","超出时由配方师评估","是"]],"cn":"小麦粉面粉标准粉原料"},{"n":"小麦粉[面粉—高筋]","c":"90055","e":"Wheat Flour-High Gluten","b":"GB/T 1355-2021","p":"标准 P89 · PDF P99","s":["白色细粉状，气味新鲜，无霉变，无酸败，无发热，无结块，无虫蛀，无 异味异臭，无异物，料温不超过环境温度 8℃，统一正规包装."],"r":[],"py":"xiaomaifenmianfengaojin","pi":"xmfmfgj","it":[["ADF%","≤1",">1.5","否"],["NDF%","≤2",">2.5","否"],["呕吐毒素 (mg/kg)","≤3","超过时由配方评估","是"],["水分%","≤13.5",">14.5","是"],["淀粉","—","—","否"],["玉米赤霉烯酮 (mg/kg)","≤0.5",">1","是"],["粗灰分%","≤1.0",">1.5","是"],["粗纤维%","≤1.0",">1.5","否"],["粗蛋白质%","≥14.5","<13.5","否"],["面筋量（以湿重计）","≥32.0","<31.0","否"],["黄曲霉毒素 B1 （μg/kg）","猪料≤20 奶牛料 ≤15","超出时由配方师评估","是"]],"cn":"小麦粉面粉高筋"},{"n":"小麦粉[面粉]-普通粉","c":"92055","e":"Wheat Flour <=4% NDF","b":"GB/T 1355-2021","p":"标准 P182 · PDF P192","s":["白色细粉状，气味新鲜，无霉变，无酸败，无发热，无结块，无虫蛀，无异 味异臭，无异物，料温不超过环境温度 8℃，统一正规包装."],"r":[],"py":"xiaomaifenmianfenputongfen","pi":"xmfmfptf","it":[["ADF%","≤2.0",">2.5","否"],["NDF%","≤6.0",">7.0","否"],["呕吐毒素 (mg/kg)","≤3","超过时由配方评估","是"],["水分%","≤13.5",">14.5","是"],["淀粉","—","—","否"],["玉米赤霉烯酮(mg/kg)","≤0.5",">1","是"],["粗灰分%","≤1.6",">1.6","是"],["粗纤维%","≤1.5",">2.0","否"],["粗蛋白质%","≥12.0","<11.0","否"],["面筋量（以湿重计）","≥26.0","<24.0","否"],["黄曲霉毒素 B1 （μg/kg）","猪料≤20 奶牛料 ≤15","超出时由配方师评估","是"]],"cn":"小麦粉面粉普通粉"},{"n":"小麦胚","c":"110","e":"Wheat Germ","b":"","p":"标准 P82 · PDF P92","s":["小麦加工时提取的胚及混有少量麦皮和胚乳的副产品，呈片状、颗粒状。色 泽一致，黄色、金黄色，小麦清香味，无发酵、霉变、结块及异味异嗅，无异物， 料温不超过环境温度 8℃，统一正规包装."],"r":[],"py":"xiaomaipei","pi":"xmp","it":[["水分%","≤13.0",">14.0","是"],["粗灰分%","≤6.0",">7.0","是"],["粗纤维%","≤4.0",">5.0","否"],["粗脂肪%","≥7.0","<6.0","否"],["粗蛋白质%","≥26.0","<25.0","是"]],"cn":"小麦胚"},{"n":"小米糠","c":"11096","e":"Millet Bran","b":"","p":"标准 P162 · PDF P172","s":["淡黄灰色粉状，混有少量壳和碎米，色泽新鲜一致，无发酵酸败，无发霉， 无发热，无结块，无异味异臭，无生虫，无掺杂，统一正规包装."],"r":[],"py":"xiaomikang","pi":"xmk","it":[["水分%","≤13",">14","是"],["粗灰分%","≤9",">10","是"],["粗纤维%","≤7",">9","否"],["粗脂肪%","≥13","<11","是"],["粗蛋白质%","≥11.5","<11","是"],["酸价 mgKOH/g","—","—","否"],["镉 mg/kg","≤1.0mg/kg",">1.0mg/kg","否"]],"cn":"小米糠"},{"n":"芽麦","c":"93009","e":"Wheat - Bud","b":"GB 2715","p":"标准 P159 · PDF P169","s":["籽粒整齐, 手感凉爽，具特殊甜味，无活虫,无异味异嗅，无化学物质（尤其 是薰蒸药品），无发热，无黑穗病颗粒, 统一正规包装."],"r":["库存及使用建议: 库存<7 天，每周检测仓中小麦的毒素及发芽、霉变情况。 159 嘉吉中国动物营养部原料接收标准;"],"py":"yamai","pi":"ym","it":[["不完善粒%","≤25","> 30","是"],["不完善粒% （包含破碎粒、发芽粒、萌 动粒）","≤25","> 30","是"],["六六六 mg/kg","≤0.05",">0.05","否"],["发芽粒","≤","> 8.0","是"],["发芽粒","≤ 5.0","> 8.0","是"],["发芽粒（分项标准）","5.0","","否"],["容重（g/l）","≥ 720","< 720","否"],["杂质%","≤ 1.0","> 2.0","是"],["水分%","≤13","> 13.5","是"],["滴滴涕 mg/kg","≤0.02",">0.02","否"],["粗灰分%","≤2.0",">3.0","是"],["粗纤维%","≤3.0","> 3.5","否"],["粗蛋白质%","≥12.0","< 10.0","是"],["霉变率%","≤2.0","> 2.0","是"]],"cn":"芽麦"},{"n":"亚麻粕","c":"36","e":"Linseed ml-Exp","b":"NY/T 217-1992","p":"标准 P50 · PDF P60","s":["本品呈浅褐色或黄色，碎片或粗粉状，色泽一致，具有油香味，无酸败， 霉变、结块及异味，无生虫，料温不超过环境温度 8℃，统一正规包装."],"r":[],"py":"yamapo","pi":"ymp","it":[["水分%","≤11",">12","是"],["粗灰分%","≤6",">8","是"],["粗纤维%","≤9",">9","否"],["粗蛋白质%","≥30","<30","是"]],"cn":"亚麻粕"},{"n":"氧化镁 52%","c":"168","e":"Magnesium Oxide 52%","b":"GB/T18823","p":"标准 P95 · PDF P105","s":["* 白色无定型粉末，无味无臭。原厂正规包装，不得破损，无污染，批准 的供应商或生产商，真实有效的生产许可证、批准文号、检验报告"],"r":["参考标准: 《中华人民共和国兽药典》、《生产商企业标准》、《GB/T18823 饲 料检测结果判定的允许误差》。;"],"py":"yanghuamei","pi":"yhm","it":[["2- 硫酸盐(以 SO 计)% 4","≤0.1","—","否"],["Mg2+ %","≥52","<52","是"],["氧化钙%","≤0.5","—","否"],["氯化物%","≤0.14","—","否"],["水分%","≤5.0",">5.3","是"],["砷 mg/kg","≤5.0",">5.0","是"],["细度","30 目全通，95%通过 60 目","不符合标准要求","是"],["酸不溶物%","≤0.1","—","否"],["铁盐%","≤0.05","—","否"],["铅 mg/kg","≤20",">20","是"],["锰盐%","≤0.003","—","否"]],"cn":"氧化镁"},{"n":"氧化锌","c":"6661","e":"Zinc Oxide 76.3%","b":"GB/T18823","p":"标准 P102 · PDF P112","s":["* 白色或浅黄色粉末，无味，质地细腻，在空气中能吸收 CO 和 H O 生成黄 2 2 色碳酸锌，不溶于水。原厂正规包装，不得破损，无污染，批准的供应商 或生产商，真实有效的生产许可证、批准文号、检验报告。"],"r":["参考标准: 《HG2792 饲料级 氧化锌》《生产商企业标准》、《GB/T18823 饲料 检测结果判定的允许误差》。;"],"py":"yanghuaxin","pi":"yhx","it":[["含量(以 Zn 计)%","≥76.3","<76.3","是"],["砷 mg/kg","≤5.0",">5.0","是"],["细度","95%通过 100 目筛，全通 40 目筛","不符合标准要求","是"],["铅 mg/kg","≤20",">20","是"],["镉 mg/kg","≤8",">8","是"]],"cn":"氧化锌"},{"n":"燕麦粉","c":"592","e":"OATMEAL-FEED GRADE","b":"GB/T13360-92","p":"标准 P84 · PDF P94","s":["白色细粉状，气味新鲜，无霉变，无酸败，无发热，无结块，无虫蛀，无 异味异臭，无异物，料温不超过环境温度 8℃，统一正规包装.参考 GBT13360-92."],"r":[],"py":"yanmaifen","pi":"ymf","it":[["水分%","≤12.0",">14.0","是"],["淀粉","—","—","否"],["粗灰分%","≤2.5",">3.5","是"],["粗纤维%","≦3","≥4","否"],["粗蛋白质%","≧15","<14.0","否"],["脂肪","≧5","<4.0","否"]],"cn":"燕麦粉"},{"n":"压片玉米","c":"768","e":"Corn - Steam Flaked","b":"","p":"标准 P165 · PDF P175","s":["色泽新鲜一致,无发霉结块，无活虫,无异味异嗅，无发热。统一正规包装."],"r":[],"py":"yapianyumi","pi":"ypym","it":[["伏马毒素(mg/kg)","奶牛料 ≤3.6","","否"],["呕吐毒素(mg/kg)","奶牛料 ≤1","超过时由配方评估","是"],["容重 g/l","≤410",">470","否"],["水分%","≤12.0","> 14.0","是"],["淀粉%","≥65","<65","否"],["淀粉糊化度%","≥58","<50","否"],["玉米赤霉烯酮 (mg/kg)","奶牛料 ≤0.5",">0.5","是"],["粗蛋白质%","≥7.5","< 7.0","是"],["赭曲霉毒素（μg /kg）","奶牛料 ≤100","","否"],["黄曲霉毒素 B1 （μg/kg）","奶牛料 ≤10","> 10","是"]],"cn":"压片玉米"},{"n":"亚硒酸钠 1%","c":"98617","e":"","b":"GB 7300.302；GB/T18823","p":"标准 P114 · PDF P124","s":["* 白色结晶性粉末，难溶于水。原厂正规包装，不得破损，无污染，批准 的供应商或生产商，真实有效的生产许可证、批准文号、检验报告。"],"r":["参考标准: 《GB 7300.302 饲料添加剂 第三部分 ：矿物元素及其络（螯）合 物 亚硒酸钠》、《生产商企业标准》、《GB/T18823 饲料检测结果判定 的允许误差》。;"],"py":"yaxisuanna","pi":"yxsn","it":[["含量(以 Se 计)%","1",">1.1 或<0.95","是"],["干燥减量%","≤5.0",">5.3","是"],["砷 mg/kg","≤5.0",">5.0","是"],["细度","95%通过 80 目筛，全通 40 目筛","不符合标准要求","是"],["铅 mg/kg","≤10",">10","是"]],"cn":"亚硒酸钠"},{"n":"椰子粕","c":"4773","e":"Coconut-Copra Meal","b":"","p":"标准 P66 · PDF P76","s":["棕黄色，不焦不糊，色泽一致，无酸败，无霉变，无发热，无结块，无虫 蛀，无异味异臭，无异物，料温不超过环境温度 8℃，统一正规包装。"],"r":[],"py":"yezipo","pi":"yzp","it":[["呕吐毒素 (mg/kg)","猪料 ≤ 2.5 奶牛料 ≤2.5","超出时由配方评估","是"],["水分%","≤12",">13","是"],["玉米赤霉烯酮 (mg/kg)","猪料 ≤0.2 奶牛料 ≤0.2","超出时由配方评估","是"],["粗灰分%","≤8",">9","是"],["粗纤维%","≤15",">16","否"],["粗脂肪%","≥6","<4","是"],["粗蛋白质%","≥18","<17","是"],["黄曲霉毒素 B1 （μ g/kg）","猪料 ≤30 奶牛料 ≤30",">30","是"]],"cn":"椰子粕"},{"n":"婴儿米粉副产品","c":"4355","e":"Rice Baby Food By- Product","b":"","p":"标准 P38 · PDF P48","s":["白色或乳白色，粉状，具有特殊香味，不焦不糊，色泽一致，无酸败，无霉 变，无发热，无结块，无虫蛀，无异味异臭，无异物，料温不超过环境温度 8℃，统一正规包装。"],"r":[],"py":"yingermifenfuchanpin","pi":"yemffcp","it":[["水分%","≤5",">6","是"],["淀粉","—","—","否"],["粗灰分%","≤1.5",">2","是"],["粗纤维%","≤1",">1.5","否"],["粗蛋白质%","≥5","<4","否"]],"cn":"婴儿米粉副产品"},{"n":"一水硫酸镁","c":"90300","e":"MgSO .H O 16%","b":"GB 32449；GB/T18823","p":"标准 P109 · PDF P119","s":["* 白色结晶性粉末或颗粒，无异味异臭。原厂正规包装，不得破损，无污 染，批准的供应商或生产商，真实有效的生产许可证、批准文号、检验报 告。"],"r":["参考标准: 《GB 32449 饲料添加剂 硫酸镁》、《GB/T18823 饲料检测结果判定 的允许误差》。;"],"py":"yishuiliusuanmei","pi":"yslsm","it":[["含量(以 Mg2+计)%","≥16","<16","是"],["含量(以 MgSO 4 .H 2 O 计)%","≥99","<98","是"],["干燥减量%","≤5.0",">5.3","是"],["氯化物(以 Cl—) %","≤0.014",">0.014","是"],["砷 mg/kg","≤2.0",">2.0","是"],["细度","95%通过 0.4mm（45 目） 试验筛","不符合标准要求","否"],["铅 mg/kg","≤2",">2","是"]],"cn":"一水硫酸镁"},{"n":"一水硫酸锰 31.8%","c":"98607","e":"MnSO4.H2O 31.8%","b":"GB 34468；GB/T18823","p":"标准 P112 · PDF P122","s":["* 淡玫瑰红色小结晶粉末，无臭味微苦，（略具风化性，易溶于水，其水 溶液呈中性，有中等吸湿性，长期储存容易结块）。原厂正规包装，不得 破损，无污染，批准的供应商或生产商，真实有效的生产许可证、批准文 号、检验报告。"],"r":["参考标准: 《GB 34468 饲料添加剂 硫酸锰》、《生产商企业标准》、 《GB/T18823 饲料检测结果判定的允许误差》。;"],"py":"yishuiliusuanmeng","pi":"yslsm","it":[["Cl- %","≤0.2","—","否"],["一水性","应保持其一水性特征","—","否"],["含量(以 Mn 计)%","≥31.8","<31.8","是"],["干燥减量%","≤5.0",">5.3","是"],["氧化剂或还原剂残 留","无残留","—","否"],["水不溶物%","≤0.05","—","否"],["砷 mg/kg","≤3.0",">3.0","是"],["细度","95%通过 60 目筛，全通 30 目筛","不符合标准要求","是"],["铅 mg/kg","≤5.0",">5.0","是"]],"cn":"一水硫酸锰"},{"n":"一水硫酸锌 34.5%","c":"475","e":"ZnSO .H O 34.5%","b":"GB/T 25865；GB/T18823","p":"标准 P100 · PDF P110","s":["* 白色流动性结晶粉末，在空气中极易吸潮，易溶于水。原厂正规包装， 不得破损，无污染，批准的供应商或生产商，真实有效的生产许可证、批 准文号、检验报告。"],"r":["参考标准: 《GB/T 25865 饲料添加剂 硫酸锌》，《生产商企业标准》、 《GB/T18823 饲料检测结果判定的允许误差》。;"],"py":"yishuiliusuanxin","pi":"yslsx","it":[["Cl- %","≤1.0",">1.0","是"],["含量(以 Zn 计)%","≥34.5","<34.5","是"],["干燥失重%","≤5.0",">5.3","是"],["氧化剂残留","无残留（H O /KMnO /NaClO） 2 2 4 3","—","是"],["砷 mg/kg","≤5.0",">5.0","是"],["细度","95%通过 60 目筛，全通 30 目筛","不符合标准要求","是"],["铅 mg/kg","≤10",">10","是"],["镉 mg/kg","≤10",">10","是"]],"cn":"一水硫酸锌"},{"n":"一水硫酸亚铁 30%","c":"223","e":"FeSO .H O 30%","b":"GB 34465；GB/T18823","p":"标准 P97 · PDF P107","s":["* 白色或灰白色结晶粉末，无味。原厂正规包装，不得破损，无污染，批 准的供应商或生产商，真实有效的生产许可证、批准文号、检验报告。"],"r":["参考标准: 《GB 34465 饲料添加剂 硫酸亚铁》，《生产商企业标准》、 《GB/T18823 饲料检测结果判定的允许误差》。;"],"py":"yishuiliusuanyatie","pi":"yslsyt","it":[["Fe2+ %","≥30","<30","是"],["Fe3+ %","≤0.15",">0.15","是"],["水分%","≤5",">5","是"],["游离酸%","≤0.1","—","否"],["砷 mg/kg","≤2.0",">2.0","是"],["细度","95%通过 60 目筛，30 目全通","不符合标准要求","是"],["铅 mg/kg","≤15",">15","是"]],"cn":"一水硫酸亚铁"},{"n":"乙氧基喹啉","c":"98401","e":"Ethoxyquin","b":"GB/T18823","p":"标准 P128 · PDF P138","s":["* 产品色泽稳定一致，无肉眼可见异物、无结块，流动性好。统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"yiyangjikuilin","pi":"yyjkl","it":[["乙氧基喹啉","60.0%-66.0%",">66%或<60%","是"],["砷 mg/kg","≤2",">2","是"],["铅 mg/kg","≤10",">10","是"]],"cn":"乙氧基喹啉"},{"n":"鱼粉","c":"2641","e":"Fish Meal - Tuna Offal","b":"GB/T 19164-2021","p":"标准 P186 · PDF P196","s":[],"r":[],"py":"yufen","pi":"yf","it":[["引用标准","鱼粉的要求直接引用 GB/T 19164-2021 红鱼粉三级，*指标为水分，粗蛋白 质，粗灰分，挥发性盐基氮(TVN)","",""]],"cn":"鱼粉"},{"n":"鱼粉（超优级蒸汽）","c":"94775","e":"Fish meal import low amine","b":"GB/T 19164-2021","p":"标准 P23 · PDF P33","s":["黄褐色至褐色，或青灰色。肉眼可见粉末状，可见少量鱼骨，鱼眼等。显 微镜下可见颗粒状或纤维状鱼肉，颗粒状鱼内脏和鱼溶浆以及鱼骨、鱼鳞。具有 鱼粉正常气味，无腐臭味，无油脂酸败味及焦糊味。无生虫、霉变、结块。"],"r":[],"py":"yufenchaoyoujizhengqi","pi":"yfcyjzq","it":[["/%\"","≥18","<18","否"],["17 种氨基酸总量 a/粗 蛋白质/%","≥87","<87","是"],["丙二醛（以油基计）/ mg/kg","≤20",">20","否"],["尿素%","≤0.7",">0.7","否"],["总生物胺","≤1500",">1500","否"],["总砷 mg/kg","≤10",">10","是"],["挥发性盐基氮 VBN","≤130",">130","是"],["氟 mg/kg","≤500",">500","是"],["氯化钠%","≤5",">5","是"],["水分%","≤10",">10","是"],["汞 mg/kg","≤0.5",">0.5","是"],["沙门氏菌","不得检出","检出","是"],["甘氨酸/17 种氨基酸总 量/%","≤8",">8","是"],["砂份%","≤1.5",">1.5","否"],["磷%","1.5～4",">4 或<1.5","否"],["粗灰分%","≤20",">20","是"],["粗脂肪%","≤10",">10","是"],["粗蛋白%","≥66","<66","是"],["组胺","≤500",">500","是"],["胃蛋白酶消化率%","≥88","<88","否"],["蛋氨酸%","≥1.7","<1.7","否"],["赖氨酸%","≥4.5","<4.5","是"],["钙%","2～6",">6 或<2","否"],["铅 mg/kg","≤10",">10","是"],["铬 mg/kg","≤5",">5","是"],["镉 mg/kg","≤2",">2","是"],["霉菌总数(cfu/g)","≤10000",">10000","是"]],"cn":"鱼粉超优级蒸汽"},{"n":"鱼粉 （HQ）(丹麦)","c":"1645","e":"Fish Meal-Herring/Danish","b":"GB/T 19164-2021","p":"标准 P12 · PDF P22","s":[],"r":[],"py":"yufendanmai","pi":"yfdm","it":[["引用标准","鱼粉的要求直接引用 GB/T 19164-2021 红鱼粉一级，*指标为水分，粗蛋白 质，粗灰分，挥发性盐基氮(TVN)，组胺","",""]],"cn":"鱼粉丹麦"},{"n":"鱼粉 (国产)","c":"19","e":"Fish Meal-Local","b":"GB/T 19164-2021","p":"标准 P8 · PDF P18","s":[],"r":[],"py":"yufenguochan","pi":"yfgc","it":[["引用标准","鱼粉的要求直接引用 GB/T 19164-2021 红鱼粉二级， *指标为水分，粗蛋白 质，粗灰分，挥发性盐基氮(TVN)","",""]],"cn":"鱼粉国产"},{"n":"鱼粉（普通蒸汽-鳀鱼）","c":"4775","e":"Fish Meal – Anchovy","b":"GB/T 19164-2021","p":"标准 P17 · PDF P27","s":[],"r":[],"py":"yufenputongzhengqitiyu","pi":"yfptzqty","it":[["引用标准","鱼粉的要求直接引用 GB/T 19164-2021 红鱼粉一级，*指标为水分，粗蛋白 质，粗灰分，挥发性盐基氮(TVN)","",""]],"cn":"鱼粉普通蒸汽鳀鱼"},{"n":"鱼粉 ( 三文)","c":"10085","e":"Fish meal-salmon","b":"GB/T 19164-2021","p":"标准 P20 · PDF P30","s":[],"r":[],"py":"yufensanwen","pi":"yfsw","it":[["引用标准","鱼粉的要求直接引用 GB/T 19164-2021 红鱼粉一级，*指标为水分，粗蛋白 质，粗灰分，挥发性盐基氮(TVN)","",""]],"cn":"鱼粉三文"},{"n":"玉米","c":"91003","e":"Corn-fine ground","b":"GB/T 17890-2008","p":"标准 P174 · PDF P184","s":[],"r":["备注: 超出标准部分 > 14.5(各地区根 与采购协商处 ≤14.0(4-9 月) 据气候调整) 理，按照 1 1 扣款 （注意 由于 广东广西和福 水分%* 建气候条件特 殊，此三省的 冬季 > 15.0(各地区根 （10 月至次年3 月底） 夏季为 2 月 1 ≤14.5(各地区调整) 据气候调整) 日—10 月 30 日，冬季为 11 月 1 日—1 月 31 日） 杂质%* ≤1.0 > 2.0 - 玉米赤霉烯酮* 猪料≤0.25 > 0.25 - (mg/kg) - 奶牛料 10-20 之间 黄曲霉毒素 B1* 奶牛料 ≤10 由配方师评估,大于 20 - 退货 （μg/kg） 猪料 ≤20 猪料 超过时由配方 评估 - 奶牛料 ≤0.8 呕吐毒素* 超过时由配方师评 仔猪 ≤0.5 (mg/kg) 估 其他猪 ≤1 霉变率% * ≤2.0 >2.0 - 亚硝酸盐 mg/kg ≤10 >10 - 脂肪酸值 - （KOH） ≤60 >75 （mg/100g） 一级≤5.0，二级 - 低于三级退货 不完善粒% * ≤6.5，三级≤8.0. 仔猪 ≤4.0 仔猪 > 6.0 - 粗蛋白质% ≥7.5 < 6.8 - 174 嘉吉中国动物营养部原料接收标准;"],"py":"yumi","pi":"ym","it":[["不完善粒%","一级≤5.0，二级 ≤6.5，三级≤8.0.","低于三级退货","是"],["不完善粒%（仔猪标准）","仔猪 ≤4.0","仔猪 > 6.0","否"],["亚硝酸盐 mg/kg","≤10",">10","否"],["呕吐毒素 (mg/kg)","奶牛料 ≤0.8 仔猪 ≤0.5 其他猪 ≤1","超过时由配方师评 估","是"],["杂质%","≤1.0","> 2.0","是"],["水分%（冬季标准）","冬季（10月至次年3月底）≤14.5（各地区调整）",">15.0（各地区根据气候调整）","是"],["水分%（分项标准）","≤14.0(4-9 月)","> 14.5(各地区根 据气候调整)","否"],["玉米赤霉烯酮 (mg/kg)","猪料≤0.25","> 0.25","是"],["粗蛋白质%","≥7.5","< 6.8","否"],["脂肪酸值 （KOH） （mg/100g）","≤60",">75","否"],["霉变率%","≤2.0",">2.0","是"],["黄曲霉毒素B1（μg/kg）","奶牛料≤10；猪料≤20","奶牛料10-20由配方师评估，>20退货；猪料超出由配方评估","是"]],"cn":"玉米"},{"n":"玉米次粉","c":"4","e":"CORN-HOMINY FEED","b":"","p":"标准 P26 · PDF P36","s":["色泽新鲜一致,无发霉结块，无活虫,无异味异嗅，无发热。统一正规包装."],"r":[],"py":"yumicifen","pi":"ymcf","it":[["水分%","≤14.0","> 14.5","是"],["淀粉","≥74","< 72","否"],["粒度","12 目筛全通过，24 目筛上物<30%","12 目筛有筛上物，24 目筛上物>33%","否"],["粗蛋白质%","≥8.0","< 7.5","是"],["黄曲霉毒素 B1 （μg/kg）","奶牛料 ≤10","奶牛料 10-20 之间由配方师 评估,大于 20 退货","是"]],"cn":"玉米次粉"},{"n":"玉米蛋白粉","c":"305","e":"Corn Gluten Meal 60% PROTEIN","b":"NY/T 685-2003","p":"标准 P61 · PDF P71","s":["淡黄或金黄色，粉状或粒状，色泽新鲜一致，无发酵酸败，无发霉，无结 块，无异味异臭，无生虫，无发热，料温不超过环境温度 8℃，无掺杂， 统一正规包装。"],"r":["备注: 水分%* ≤12 >12 粗蛋白质%* ≥60 <58 如果采购合同签 订的是 58,则对 应的拒收标准是 56. 粗纤维% ≤3 >4 — 粗脂肪% ≤8.0 — — 粗灰分%* ≤2 >3 — ADF% ≤3.5 >4.5 — NDF% ≤7.5 >9 — 黄曲霉毒素 B1* 猪料 ≤20 — （μg/kg） 奶牛料 ≤10 玉米赤霉烯酮* 奶牛料 ≤0.5 — (mg/kg) 超出时由配方评 呕吐毒素* (mg/k 奶牛料 ≤2.4 — 估 g) 伏马毒素(mg/kg) 奶牛料 ≤4 — 赭曲霉毒素（μg 奶牛料 ≤100 — /kg）;"],"py":"yumidanbaifen","pi":"ymdbf","it":[["ADF%","≤3.5",">4.5","否"],["NDF%","≤7.5",">9","否"],["伏马毒素(mg/kg)","奶牛料 ≤4","","否"],["呕吐毒素 (mg/k g)","奶牛料 ≤2.4","超出时由配方评 估","是"],["水分%","≤12",">12","是"],["玉米赤霉烯酮 (mg/kg)","奶牛料 ≤0.5","超出时由配方评","是"],["粗灰分%","≤2",">3","是"],["粗纤维%","≤3",">4","否"],["粗脂肪%","≤8.0","—","否"],["粗蛋白质%","≥60","<58","是"],["赭曲霉毒素（μg /kg）","奶牛料 ≤100","","否"],["黄曲霉毒素 B1 （μg/kg）","猪料 ≤20 奶牛料 ≤10","","是"]],"cn":"玉米蛋白粉"},{"n":"玉米淀粉渣","c":"10146","e":"Corn-Acid Fermented","b":"","p":"标准 P74 · PDF P84","s":["淡黄色至褐色，粉状；发酵味带有酸味和烧烤谷物味，不焦不糊，无霉 变、结块，无异味异臭，无发热结块，无虫，无掺假，无异物，统一正规 包装."],"r":[],"py":"yumidianfenzha","pi":"ymdfz","it":[["ADF%","≤11",">13","否"],["NDF%","≤40",">42","否"],["亚硝酸盐 mg/kg","≤15",">15","否"],["呕吐毒素 (mg/kg)","奶牛料 ≤1","超出时由配方评估","是"],["水分%","≤11.0",">12.0","是"],["淀粉","—","—","否"],["粗灰分%","≤4",">5","是"],["粗纤维%","≤9",">10","否"],["粗脂肪%","≥10","<9","是"],["粗蛋白质%","≥22","<20","是"],["黄曲霉毒素 B1 （μg/kg）","奶牛料 ≤10","奶牛料 10-20 之间由配 方师评估,大于 20 退货","是"]],"cn":"玉米淀粉渣"},{"n":"玉米干全酒精糟（低脂肪）","c":"91054","e":"Corn DDGS","b":"GB/T 25866-2010","p":"标准 P183 · PDF P193","s":["黄色，粉状，气味特殊；不焦不糊；无发酵，无霉变、结块、虫蛀；无异 味异臭；无异物，无发热、料温不超过环境温度 8℃，统一正规包装."],"r":["备注: 水分% * ≤12 >12.5 - 粗蛋白质%* ≥27 <26.5 - 粗灰分% * ≤5 >6 - 粗脂肪% * ≥3 <2.5 - - 油蛋白 ≥30 <29 油蛋白仅作为参考， 根据粗蛋白质%和粗脂 肪%决定是否接收 粗纤维% ≤12 >13 - 黄曲霉毒素 B1* 奶牛料 ≤10 奶牛料 10-20 之 - （μg/kg） 猪料 ≤20 间由配方师评估, 大于 20 退货 玉米赤霉烯酮 奶牛料 ≤0.5 超过时由配方师评 *(mg/kg) 猪料 ≤1 估 呕吐毒素 猪料≤3 超过时由配方评估 *(mg/kg) 奶牛料 ≤3;"],"py":"yumiganquanjiujingzaodizhifang","pi":"ymgqjjzdzf","it":[["呕吐毒素 (mg/kg)","猪料≤3 奶牛料 ≤3","超过时由配方评估","是"],["水分%","≤12",">12.5","是"],["油蛋白","≥30","<29","否"],["玉米赤霉烯酮 (mg/kg)","奶牛料 ≤0.5 猪料 ≤1","超过时由配方师评 估","是"],["粗灰分%","≤5",">6","是"],["粗纤维%","≤12",">13","否"],["粗脂肪%","≥3","<2.5","是"],["粗蛋白质%","≥27","<26.5","是"],["黄曲霉毒素 B1 （μg/kg）","奶牛料 ≤10 猪料 ≤20","奶牛料 10-20 之 间由配方师评估, 大于 20 退货","是"]],"cn":"玉米干全酒精糟低脂肪"},{"n":"玉米干全酒精糟（高毒素）","c":"90054","e":"Corn DDGS","b":"GB/T 25866-2010","p":"标准 P179 · PDF P189","s":["黄色，粉状，气味特殊；不焦不糊；无发酵，无霉变、结块、虫蛀；无异 味异臭；无异物，无发热、料温不超过环境温度 8℃，统一正规包装."],"r":["备注: 水分% * ≤12.0 >12.5 - 粗蛋白质%* ≥24.0 <23.5 - 粗灰分% * ≤7 >8 - 粗脂肪% * ≥8.0 <7.5 - 油蛋白 ≥32 <31 油蛋白仅作为参考， 根据粗蛋白质%和粗脂 肪%决定是否接收 粗纤维% ≤12 >13 - 黄曲霉毒素 B1* 奶牛料 ≤10 奶牛料 10-20 之 - （μg/kg） 猪料 ≤20 间由配方师评估, 大于 20 退货 赭曲霉毒素（μ ≤100 >100 g/kg） 玉米赤霉烯酮 奶牛料 ≤0.5 超过时由配方师评 *(mg/kg) 猪料 ≤1 估 呕吐毒素*mg/kg 猪料≤5 - 奶牛料 ≤5 T-2 毒素(mg/kg) ≤0.5 >0.5 伏马毒素(mg/kg) ≤60 >60;"],"py":"yumiganquanjiujingzaogaodusu","pi":"ymgqjjzgds","it":[["T-2 毒素(mg/kg)","≤0.5",">0.5","否"],["伏马毒素(mg/kg)","≤60",">60","否"],["呕吐毒素mg/kg","猪料≤5 奶牛料 ≤5","-","是"],["水分%","≤12.0",">12.5","是"],["油蛋白","≥32","<31","否"],["玉米赤霉烯酮 (mg/kg)","奶牛料 ≤0.5 猪料 ≤1","超过时由配方师评 估","是"],["粗灰分%","≤7",">8","是"],["粗纤维%","≤12",">13","否"],["粗脂肪%","≥8.0","<7.5","是"],["粗蛋白质%","≥24.0","<23.5","是"],["赭曲霉毒素（μ g/kg）","≤100",">100","否"],["黄曲霉毒素 B1 （μg/kg）","奶牛料 ≤10 猪料 ≤20","奶牛料 10-20 之 间由配方师评估, 大于 20 退货","是"]],"cn":"玉米干全酒精糟高毒素"},{"n":"玉米干全酒精糟 (高脂肪)","c":"54","e":"Corn DDGS","b":"GB/T 25866-2010","p":"标准 P28 · PDF P38","s":["浅黄色和黄褐色，粉状或颗粒状，无发霉、结块，虫蛀；具有发酵气味，无 异味。"],"r":["备注: 水分% * ≤12.0 >12.5 - 粗蛋白质%* ≥24.0 <23.5 - 粗灰分% * ≤7 >8 - 粗脂肪% * ≥8.0 <7.5 - 油蛋白 ≥32 <31 油蛋白仅作为参考， 根据粗蛋白质%和粗脂 肪%决定是否接收 粗纤维% ≤12 >13 - 黄曲霉毒素 B1* 奶牛料 ≤10 奶牛料 10-20 之 - （μg/kg） 猪料 ≤20 间由配方师评估, 大于 20 退货 赭曲霉毒素（μ ≤100 >100 g/kg） 玉米赤霉烯酮 奶牛料 ≤0.5 超过时由配方师评 *(mg/kg) 猪料 ≤1 估 呕吐毒素*mg/kg 猪料≤3 超过时由配方评估 奶牛料 ≤3 T-2 毒素(mg/kg) ≤0.5 >0.5 伏马毒素(mg/kg) ≤60 >60;"],"py":"yumiganquanjiujingzaogaozhifang","pi":"ymgqjjzgzf","it":[["T-2 毒素(mg/kg)","≤0.5",">0.5","否"],["伏马毒素(mg/kg)","≤60",">60","否"],["呕吐毒素mg/kg","猪料≤3 奶牛料 ≤3","超过时由配方评估","是"],["水分%","≤12.0",">12.5","是"],["油蛋白","≥32","<31","否"],["玉米赤霉烯酮 (mg/kg)","奶牛料 ≤0.5 猪料 ≤1","超过时由配方师评 估","是"],["粗灰分%","≤7",">8","是"],["粗纤维%","≤12",">13","否"],["粗脂肪%","≥8.0","<7.5","是"],["粗蛋白质%","≥24.0","<23.5","是"],["赭曲霉毒素（μ g/kg）","≤100",">100","否"],["黄曲霉毒素 B1 （μg/kg）","奶牛料 ≤10 猪料 ≤20","奶牛料 10-20 之 间由配方师评估, 大于 20 退货","是"]],"cn":"玉米干全酒精糟高脂肪"},{"n":"玉米干全酒精糟 (进口)","c":"6055","e":"corn DDGS-modified process","b":"GB/T 25866-2010","p":"标准 P32 · PDF P42","s":["浅黄色和黄褐色，粉状或颗粒状，无发霉、结块，虫蛀；具有发酵气味， 无异味。"],"r":["备注: 水分% * ≤12 >13 粗蛋白质% ≥26 <25.5 油蛋白仅作为参考， 粗灰分% ≤7 >8 根据粗蛋白质%和粗 脂肪%决定是否接收 粗脂肪% ≥7 <6.5 油蛋白 ≥33 <32 粗纤维% ≤9 >11 — 黄曲霉毒素 B1* 奶牛料 ≤10 奶牛料 10-20 之间 — （μg/kg） 猪料 ≤20 由配方师评估,大于 20 退货 猪料 超过时由配方 评估 玉米赤霉烯酮 奶牛料 ≤0.5 超过时由配方师 *(mg/kg) 猪料 ≤1 评估 呕吐毒素*(mg/k 猪料≤3 超过时由配方评 g) 奶牛料 ≤3 估;"],"py":"yumiganquanjiujingzaojinkou","pi":"ymgqjjzjk","it":[["呕吐毒素(mg/k g)","猪料≤3 奶牛料 ≤3","超过时由配方评 估","是"],["水分%","≤12",">13","是"],["油蛋白","≥33","<32","否"],["玉米赤霉烯酮 (mg/kg)","奶牛料 ≤0.5 猪料 ≤1","超过时由配方师 评估","是"],["粗灰分%","≤7",">8","否"],["粗纤维%","≤9",">11","否"],["粗脂肪%","≥7","<6.5","否"],["粗蛋白质%","≥26","<25.5","否"]],"cn":"玉米干全酒精糟进口"},{"n":"玉米胚芽饼","c":"4038","e":"Corn Germ-Meal Expel Dry","b":"","p":"标准 P30 · PDF P40","s":["本品为淡黄色直至褐色,味道为新鲜油粕味，不焦不糊，色泽一致，无酸 败，无霉变，无发热，无结块，无虫蛀，无异味异臭，无异物，料温不超 过环境温度 8℃，统一正规包装。"],"r":[],"py":"yumipeiyabing","pi":"ympyb","it":[["T-2 毒素(mg/kg)","≤0.5",">0.5","否"],["伏马毒素(mg/kg)","≤60",">60","否"],["呕吐毒素(mg/kg)","≤2.5","超过时由配方评估","是"],["水分%","≤10",">11","是"],["油蛋白%","≥22","<20","否"],["玉米赤霉烯酮 (mg/kg)","奶牛料 ≤0.5","超出时由配方师评估","是"],["粗灰分%","≤5.0",">6.0","是"],["粗纤维%","≤13",">14","否"],["粗脂肪%","≥7","<6","否"],["粗蛋白质%","≥15","<14","否"],["赭曲霉毒素（μg/kg）","≤100",">100","否"],["黄曲霉毒素 B1 （μg/kg）","奶牛料 ≤15 猪料 ≤20","奶牛料 15-20 之间由 配方师评估,大于 20 退货","是"]],"cn":"玉米胚芽饼"},{"n":"玉米胚芽粕","c":"145","e":"Corn Germ Meal- solvent","b":"","p":"标准 P29 · PDF P39","s":["松散的片状、细粒状、粉状，具有玉米胚芽粕固有的棕黄色，具有玉米胚芽粕 固有的气味。"],"r":[],"py":"yumipeiyapo","pi":"ympyp","it":[["ADF%","≤14",">16","否"],["NDF%","≤45",">47","否"],["T-2 毒素(mg/kg)","≤0.5",">0.5","否"],["伏马毒素(mg/kg)","≤60",">60","否"],["呕吐毒素(mg/kg)","奶牛料 ≤2.5 猪料 ≤2.5","超过时由配方评估","是"],["水分%","≤12",">13","是"],["玉米赤霉烯酮(mg/kg)","奶牛料 ≤0.5",">0.5","是"],["粗灰分%","≤5.0",">6.0","是"],["粗纤维%","≤12",">13","否"],["粗脂肪%","—","—","否"],["粗蛋白质%","≥17","<16","是"],["赭曲霉毒素（μg/kg）","≤100",">100","否"],["黄曲霉毒素 B1 （μg/kg）","奶牛料 ≤15 猪料 ≤20","奶牛料 15-20 之间由配 方师评估,大于 20 退货","是"]],"cn":"玉米胚芽粕"},{"n":"玉米胚芽粕（喷浆） (Corn Germ Meal - High Protein)","c":"10147","e":"","b":"","p":"标准 P177 · PDF P187","s":["本品为黄色直至褐色,味道为新鲜油粕味，不焦不糊，色泽一致，无酸 败，无霉变，无发热，无结块，无虫蛀，无异味异臭，无异物，料温不超 过环境温度 8℃，统一正规包装。"],"r":[],"py":"yumipeiyapopenjiang","pi":"ympyppj","it":[["ADF%","≤11",">12","否"],["NDF%","≤36",">38","否"],["呕吐毒素(mg/kg)","猪料 ≤2.5 奶牛料 ≤2.5","超过时由配方评估","是"],["水分%","≤12",">13","是"],["玉米赤霉烯酮(mg/kg)","≤0.5",">0.5","是"],["粗灰分%","≤8",">9","是"],["粗纤维%","≤12",">14","否"],["粗蛋白","≥26","<25","是"],["黄曲霉毒素 B1 （μg/kg）","猪料 ≤20 奶牛料 ≤15","超出时由配方师评估","是"]],"cn":"玉米胚芽粕喷浆"},{"n":"玉米胚芽粕（喷浆低蛋白） (Corn Germ Meal - Low Protein)","c":"910147","e":"","b":"","p":"标准 P178 · PDF P188","s":["本品为黄色直至褐色,味道为新鲜油粕味，不焦不糊，色泽一致，无酸 败，无霉变，无发热，无结块，无虫蛀，无异味异臭，无异物，料温不超 过环境温度 8℃，统一正规包装。"],"r":[],"py":"yumipeiyapopenjiangdidanbai","pi":"ympyppjddb","it":[["ADF%","≤11",">12","否"],["NDF%","≤36",">38","否"],["呕吐毒素 (mg/kg)","猪料 ≤2.5 奶牛料 ≤2.5","超过时由配方评估","是"],["水分%","≤12",">13","是"],["玉米赤霉烯酮(mg/kg)","≤0.5",">0.5","是"],["粗灰分%","≤8",">9","是"],["粗纤维%","≤12",">14","否"],["粗蛋白","≥22","<21","是"],["黄曲霉毒素 B1 （μg/kg）","猪料 ≤20 奶牛料 ≤15","超出时由配方师评估","是"]],"cn":"玉米胚芽粕喷浆低蛋白"},{"n":"玉米皮","c":"4193","e":"Corn Hulls-wet processing","b":"","p":"标准 P31 · PDF P41","s":["黄色，片状；烧烤谷物味；不焦不糊，色泽一致，无酸败，无霉变，无发 热，无结块，无虫蛀，无异味异臭，无异物，料温不超过环境温度 8℃， 统一正规包装."],"r":[],"py":"yumipi","pi":"ymp","it":[["ADF%","≤18",">20","否"],["NDF%","≤70",">74","否"],["T-2 毒素(mg/kg)","≤0.5",">0.5","否"],["伏马毒素(mg/kg)","≤60",">60","否"],["呕吐毒素 (mg/kg)","≤2.5","超过时由配方评估","是"],["水分%","≤10",">11","是"],["玉米赤霉烯酮(mg/kg)","≤1.5",">1.5","是"],["粗灰分%","≤3.0",">4.0","是"],["粗纤维%","≤15",">17","否"],["粗蛋白质%","≥7","<6","否"],["赭曲霉毒素（μg/kg）","≤100",">100","否"],["黄曲霉毒素 B1 （μg/kg）","猪料≤20 奶牛料 ≤10","奶牛料 10-20 之间由配方师评 估,大于 20 退货","是"]],"cn":"玉米皮"},{"n":"玉米芯粉","c":"17","e":"Corn - Ground Cobs","b":"","p":"标准 P180 · PDF P190","s":["淡黄至黄色，质地均匀无异味，无明显霉变，结块。"],"r":[],"py":"yumixinfen","pi":"ymxf","it":[["水分%","≤14",">14","是"],["粗灰分%","≤5",">6","是"],["粗纤维%","—","—","否"],["粗蛋白质%","≥2","<2","是"]],"cn":"玉米芯粉"},{"n":"鱼溶浆粉","c":"285","e":"Fish liquid solblesi","b":"","p":"标准 P11 · PDF P21","s":["深褐色均匀膏状或粉状，具有浓烈的腥香味，不得分层，无发酵，无腐败 异嗅味，无虫（蛆等），不得使用化学桶盛装。"],"r":[],"py":"yurongjiangfen","pi":"yrjf","it":[["大肠杆菌","不得检出","—","否"],["挥发性盐基氮","≤50 mg/100g","—","是"],["氯化钠%","≤4",">6","否"],["水分%","≤10",">12","是"],["沙门氏菌(25g 中）","不得检出","—","否"],["粗灰分%","≤12",">14","是"],["粗脂肪%","≤6",">8","是"],["粗蛋白质%","≥48","<45","是"],["组胺","≤300 mg/kg","—","是"]],"cn":"鱼溶浆粉"},{"n":"鱼油 (国产)","c":"1094","e":"Fish Oil","b":"","p":"标准 P4 · PDF P14","s":["性状： 浅黄色或橙红色油状液体，具有鱼油特有的微腥味，无鱼油酸败异 味，无掺杂掺假。"],"r":[],"py":"yuyouguochan","pi":"yygc","it":[["Anisidine value 茴香胺值","≤25",">25","否"],["EPA+DHA%","≥20%","<20%","是"],["FFA mgKOH/g","≤1 mgKOH/g",">1mgKOH/g","是"],["不可皂化物%","≤3.0%",">3.0%","是"],["丙二醛","不得检出","不得检出","否"],["水分%","≤0.2%",">0.2%","是"],["碘价 g/100g","≥140","≤140","是"],["粗脂肪%","≥99.9%","<99.5%","是"],["过氧化值 mmol/kg","≤6.0 mmol/kg",">6.0mmol/kg","是"],["酸价 mgKOH/g","≤2.0 mgKOH/g",">2.0mgKOH/g","是"]],"cn":"鱼油国产"},{"n":"芝麻粕","c":"4783","e":"Sesame Meal- solvent","b":"GB/T 22477-2008","p":"标准 P68 · PDF P78","s":["颜色为深褐色，有烤焦味和浓烈的芝麻香味，色泽一致，无酸败，无霉 变，无发热，无结块，无虫蛀，无异味异臭，无异物，料温不超过环境温 度 8℃，统一正规包装."],"r":[],"py":"zhimapo","pi":"zmp","it":[["亚硝酸盐 mg/kg","≤15",">15","否"],["呕吐毒素 (mg/kg)","猪料 ≤ 2.5 奶牛料 ≤2.5","超出时由配方评估","是"],["水分%","≤12",">13","是"],["玉米赤霉烯酮 (mg/kg)","猪料 ≤0.5 奶牛料 ≤0.5","超出时由配方评估","是"],["粗灰分%","≤13.5",">15","是"],["粗纤维%","≤9",">10","否"],["粗脂肪%","<4","≥6","是"],["粗蛋白质%","≥44","<43","是"],["黄曲霉毒素 B1 （μ g/kg）","猪料 ≤30 奶牛料 ≤30",">30","是"]],"cn":"芝麻粕"},{"n":"植酸酶(不耐高温)","c":"10010","e":"Phytases","b":"GB/T18823","p":"标准 P131 · PDF P141","s":["* 产品色泽稳定一致，无肉眼可见异物、无结块，流动性好。统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"zhisuanmeibunaigaowen","pi":"zsmbngw","it":[["大肠菌群(个/100g)","≤3000",">3000","是"],["植酸酶（U/kg）","≥5000","<5000","是"],["水分%","≤10.0",">10.3","是"],["沙门氏菌(25g 中）","不得检出","检出","是"],["砷 mg/kg","≤3.0",">3","是"],["铅 mg/kg","≤10.0",">10","是"],["镉 mg/kg","≤0.5",">0.5","是"],["黄曲霉毒素 B1（μg/kg）","≤10.0",">10","是"]],"cn":"植酸酶不耐高温"},{"n":"植酸酶(耐高温)","c":"10685","e":"Phytases","b":"GB/T18823","p":"标准 P130 · PDF P140","s":["产品色泽稳定一致，主成分植酸酶产长柄木霉，无肉眼可见异物、无结块，流 动性好。统一正规包装。"],"r":["参考标准: 《饲料添加剂品种目录》、《GB/T18823 饲料检测结果判定的允许误 差》。;"],"py":"zhisuanmeinaigaowen","pi":"zsmngw","it":[["大肠杆菌(CFU/g)","≤30",">30","否"],["密度(千克/立方分米)","0.5-1.0","超出标准","是"],["植酸酶（FTU/kg）","≥5000","<5000","是"],["水分%","≤10.0",">10.3","是"],["砷 mg/kg","≤3",">3","是"],["粗灰分%","≤10.0",">10.3","是"],["细菌总数(个/g)","≤5×104",">5×104","否"],["耐受制粒温度(摄氏度)","≥90","不符合标准","是"],["重金属 mg/kg","≤30",">30","是"],["铅（以 Pb 计 mg/kg）","≤5",">5","是"]],"cn":"植酸酶耐高温"},{"n":"棕榈粕","c":"3998","e":"","b":"T/CCOA 24-2020","p":"标准 P64 · PDF P74","s":["咖啡色，褐色小颗粒状，不焦不糊，色泽一致，无酸败，无霉变，无发 热，无结块，无虫蛀，无异味异臭，无异物，料温不超过环境温度 8℃， 统一正规包装。"],"r":[],"py":"zonglvpo","pi":"zlp","it":[["呕吐毒素 (mg/kg)","猪料 ≤ 2.5 奶牛料 ≤2.5","超出时由配方评估","是"],["水分%","≤12",">12","是"],["油+蛋","≥21","<21","是"],["玉米赤霉烯酮 (mg/kg)","猪料 ≤0.2 奶牛料 ≤0.2","超出时由配方评估","是"],["粗灰分%","≤7",">8","是"],["粗纤维%","≤24",">24","是"],["粗脂肪%","≥5","<4","否"],["粗蛋白质%","≥14","<14","是"],["黄曲霉毒素 B1 （μ g/kg）","猪料 ≤30 奶牛料 ≤30",">30","是"]],"cn":"棕榈粕"},{"n":"棕榈油","c":"3897","e":"FAT-PALM OIL","b":"GB/T 15680-2009","p":"标准 P14 · PDF P24","s":["常温下外观为白色或微黄色液体，带有特殊的油气味.熔点 24±2℃,不溶于 水,难溶于乙醇,可溶于丙酮,乙醚,氯仿,苯等有机溶剂,化学性质稳定."],"r":[],"py":"zonglvyou","pi":"zly","it":[["含量","≥99.7%","—","是"],["密度 g/cm³","3.1-3.2","—","否"],["水分%","≤0.05%",">0.05%","是"],["过氧化值 mmol/kg","≤5.0 mmol/kg",">5.0 mmol/kg","是"],["酸价 mgKOH/g","≤0.2 mgKOH/g",">0.2 mgKOH/g","是"]],"cn":"棕榈油"},{"n":"棕榈脂肪粉","c":"10599","e":"Fat- Palm Stearine oil","b":"","p":"标准 P15 · PDF P25","s":["常温下外观为白色或微黄色蜡状固体，带有特殊的硬化油气味.极度硬化油 熔点 58±2℃,不溶于水,难溶于乙醇,可溶于丙酮,乙醚,氯仿,苯等有机溶 剂,化学性质稳定.","常温下外观为白色蜡状固体颗粒,气味、口感良好，60.0℃澄清透明。"],"r":[],"py":"zonglvzhifangfen","pi":"zlzff","it":[["C16","≥45%","<45%","否"],["C18","≥40%","<40%","否"],["含量","≥99.7%","—","是"],["密度 g/cm³","3.1-3.2","—","否"],["水分%","≤0.2%",">0.2%","是"],["过氧化值 mmol/kg","≤5.0 mmol/kg",">8.0 mmol/kg","是"],["酸价 mgKOH/g","≤3.0 mgKOH/g",">5.0 mgKOH/g","是"],["C16","≥80%","<80%","否"],["FFA mgKOH/g","≤0.2","—","否"],["水分%","≤0.15","—","否"],["熔点","≥44.0℃","—","否"],["粗脂肪%","≥99.0","—","否"],["过氧化值 mmol/kg","≤10.0","—","是"],["酸价 mgKOH/g","≤0.4","—","是"]],"cn":"棕榈脂肪粉"}]}</script>
+<script>
+(function () {
+  "use strict";
+  try {
+    var DATA = JSON.parse(document.getElementById("app-data").textContent);
+    var MATERIALS = DATA.materials || [];
+
+    var $q = document.getElementById("q");
+    var $clear = document.getElementById("clearBtn");
+    var $chips = document.getElementById("chips");
+    var $res = document.getElementById("res");
+    var $detail = document.getElementById("detail");
+    var $browse = document.getElementById("browse");
+
+    var HOT = ["大豆皮", "膨化玉米", "膨化大豆 (粉)", "豆粕 (大豆粕)", "玉米", "米糠", "小麦次粉", "玉米胚芽粕", "玉米蛋白粉", "棕榈粕"];
+    var activeIndex = -1;
+    var currentList = [];
+
+    /* ---------- 文本与评分 ---------- */
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    function norm(s) {
+      return String(s || "").toLowerCase().replace(/[\s\u3000（）()\[\]【】\-—_,，。、:：;；\/·.]+/g, "");
+    }
+    function subseqCost(hay, needle) {
+      var i = 0, prev = -1, gaps = 0, first = -1;
+      for (var j = 0; j < hay.length && i < needle.length; j++) {
+        if (hay[j] === needle[i]) {
+          if (first < 0) first = j;
+          if (prev >= 0) gaps += (j - prev - 1);
+          prev = j;
+          i++;
+        }
+      }
+      if (i < needle.length) return -1;
+      return gaps + first * 0.6 + (hay.length - needle.length) * 0.25;
+    }
+    function scoreToken(t, m) {
+      var name = m._n, py = m.py, pi = m.pi, code = m._c, en = m._e;
+      if (name === t) return 1000;
+      if (name.indexOf(t) === 0) return 940 - Math.min(60, (name.length - t.length) * 3);
+      var idx = name.indexOf(t);
+      if (idx >= 0) return 880 - Math.min(70, idx * 5);
+      if (code && code === t) return 910;
+      if (code && code.indexOf(t) === 0) return 860;
+      if (pi === t) return 850;
+      if (pi.indexOf(t) === 0) return 825;
+      if (pi.indexOf(t) >= 0) return 795;
+      if (py.indexOf(t) === 0) return 775;
+      if (py.indexOf(t) >= 0) return 745;
+      if (en && en.indexOf(t) >= 0) return 700;
+      var c = subseqCost(m._cn || name, t);
+      if (c >= 0) return 645 - Math.min(130, c * 8);
+      c = subseqCost(py, t);
+      if (c >= 0) return 565 - Math.min(110, c * 6);
+      return 0;
+    }
+    function scoreMaterial(tokens, m) {
+      var total = 0;
+      for (var i = 0; i < tokens.length; i++) {
+        var s = scoreToken(tokens[i], m);
+        if (!s) return 0;
+        total += s;
+      }
+      return total;
+    }
+    function highlight(name, q) {
+      var qn = String(q || "").trim().toLowerCase();
+      if (!qn) return esc(name);
+      var low = name.toLowerCase();
+      var i = low.indexOf(qn);
+      if (i >= 0) {
+        return esc(name.slice(0, i)) + "<mark>" + esc(name.slice(i, i + qn.length)) + "</mark>" + esc(name.slice(i + qn.length));
+      }
+      var idxs = [], p = 0;
+      for (var k = 0; k < qn.length; k++) {
+        var at = low.indexOf(qn[k], p);
+        if (at < 0) { idxs = []; break; }
+        idxs.push(at); p = at + 1;
+      }
+      if (!idxs.length) return esc(name);
+      var out = "", last = 0;
+      for (var n = 0; n < idxs.length; n++) {
+        out += esc(name.slice(last, idxs[n])) + "<mark>" + esc(name[idxs[n]]) + "</mark>";
+        last = idxs[n] + 1;
+      }
+      return out + esc(name.slice(last));
+    }
+
+    /* ---------- 数据预处理 ---------- */
+    MATERIALS.forEach(function (m) {
+      m._n = norm(m.n);
+      m._cn = m.cn || "";
+      m._c = String(m.c || "").toLowerCase();
+      m._e = norm(m.e);
+      m._letter = (m.pi || "").charAt(0).toUpperCase();
+      if (!/^[A-Z]$/.test(m._letter)) m._letter = "#";
+      m._ded = (m.it || []).filter(function (r) { return r[3] === "是"; }).length;
+    });
+
+    var META = DATA.meta || {};
+    if (META.materials) document.getElementById("mCount").textContent = META.materials;
+    if (META.items) document.getElementById("iCount").textContent = META.items;
+    if (META.deductions) document.getElementById("dCount").textContent = META.deductions;
+
+    /* ---------- 常用原料 ---------- */
+    HOT.forEach(function (name) {
+      var hit = MATERIALS.filter(function (m) { return m.n === name; })[0];
+      if (!hit) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = name;
+      b.addEventListener("click", function () { openMaterial(hit, false); });
+      $chips.appendChild(b);
+    });
+
+    /* ---------- 浏览区 ---------- */
+    function renderBrowse() {
+      var groups = {}, order = [];
+      MATERIALS.forEach(function (m) {
+        if (!groups[m._letter]) { groups[m._letter] = []; order.push(m._letter); }
+        groups[m._letter].push(m);
+      });
+      order.sort(function (a, b) {
+        if (a === "#") return 1;
+        if (b === "#") return -1;
+        return a < b ? -1 : 1;
+      });
+
+      var nav = '<nav class="letters" aria-label="按拼音首字母跳转">';
+      order.forEach(function (L) {
+        nav += '<a href="#L-' + encodeURIComponent(L) + '" data-letter="' + esc(L) + '">' + esc(L) + "</a>";
+      });
+      nav += "</nav>";
+
+      var body = "";
+      order.forEach(function (L) {
+        body += '<section class="letter-group" id="L-' + esc(L) + '"><h3 class="letter-title">' + esc(L) + " · " + groups[L].length + "</h3><div class='grid'>";
+        groups[L].forEach(function (m, i) {
+          body += '<button type="button" class="mcard" data-name="' + esc(m.n) + '">' +
+            '<span class="nm">' + esc(m.n) + "</span>" +
+            '<span class="en">' + esc(m.e || "—") + "</span>" +
+            '<span class="ft"><span class="pill-code">' + esc(m.c || "—") + "</span>" +
+            "<span>" + m.it.length + " 项指标</span>" +
+            (m._ded ? "<span class='badge ded'>扣款 " + m._ded + "</span>" : "") +
+            "</span></button>";
+        });
+        body += "</div></section>";
+      });
+
+      $browse.innerHTML = '<div class="sec-head"><h2>全部原料</h2><span class="sub">' + MATERIALS.length + " 种 · 按拼音首字母排列</span></div>" + nav + body;
+    }
+
+    $browse.addEventListener("click", function (e) {
+      var a = e.target.closest("a[data-letter]");
+      if (a) {
+        e.preventDefault();
+        var t = document.getElementById("L-" + a.getAttribute("data-letter"));
+        if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      var card = e.target.closest(".mcard");
+      if (card) {
+        var name = card.getAttribute("data-name");
+        var hit = MATERIALS.filter(function (m) { return m.n === name; })[0];
+        if (hit) openMaterial(hit, false);
+      }
+    });
+
+    /* ---------- 搜索 ---------- */
+    function doSearch(raw) {
+      var q = String(raw || "").trim();
+      $clear.classList.toggle("show", q.length > 0);
+      if (!q) {
+        $res.hidden = true;
+        $res.innerHTML = "";
+        $browse.hidden = false;
+        currentList = [];
+        return;
+      }
+      var tokens = q.split(/\s+/).map(norm).filter(Boolean);
+      if (!tokens.length) return;
+      var scored = [];
+      MATERIALS.forEach(function (m) {
+        var s = scoreMaterial(tokens, m);
+        if (s > 0) scored.push({ m: m, s: s });
+      });
+      scored.sort(function (a, b) { return b.s - a.s || a.m.n.length - b.m.n.length; });
+
+      currentList = scored.map(function (x) { return x.m; });
+      activeIndex = currentList.length ? 0 : -1;
+      $browse.hidden = true;
+
+      if (!scored.length) {
+        $res.hidden = false;
+        $res.innerHTML = '<div class="res-head"><b>没有匹配结果</b><span>换个关键词试试</span></div>' +
+          '<div class="empty"><strong>未找到「' + esc(q) + '」对应的原料</strong>' +
+          "<span>可以试试：原料中文名的一部分（如「豆皮」）、拼音全拼（dadoupi）、首字母（ddp）或原料代号（16）。</span></div>";
+        return;
+      }
+
+      var show = scored.slice(0, 12);
+      var html = '<div class="res-head"><b>找到 ' + scored.length + " 个匹配</b><span>↑ ↓ 选择 · Enter 打开 · Esc 清空</span></div><div class='res-list' role='listbox' aria-label='搜索结果'>";
+      show.forEach(function (x, i) {
+        var m = x.m;
+        html += '<button type="button" class="res-item' + (i === 0 ? " active" : "") + '" role="option" aria-selected="' + (i === 0) + '" data-idx="' + i + '">' +
+          '<span class="res-main"><span class="res-name">' + highlight(m.n, q) + "</span>" +
+          '<span class="res-meta"><span class="pill-code">' + esc(m.c || "—") + "</span>" +
+          (m.e ? '<span class="en">' + esc(m.e) + "</span>" : "") +
+          "<span>" + m.it.length + " 项指标</span></span></span>" +
+          '<span class="res-stats">' +
+          (m._ded ? '<span class="badge ded">扣款 ' + m._ded + "</span>" : "") +
+          "</span></button>";
+      });
+      html += "</div>";
+      if (scored.length > 12) {
+        html += '<div class="res-more">仅显示前 12 条，继续输入可缩小范围。</div>';
+      }
+      $res.innerHTML = html;
+      $res.hidden = false;
+    }
+
+    $res.addEventListener("click", function (e) {
+      var item = e.target.closest(".res-item");
+      if (!item) return;
+      var m = currentList[Number(item.getAttribute("data-idx"))];
+      if (m) openMaterial(m, true);
+    });
+
+    function moveActive(step) {
+      var items = $res.querySelectorAll(".res-item");
+      if (!items.length) return;
+      activeIndex = (activeIndex + step + items.length) % items.length;
+      for (var i = 0; i < items.length; i++) {
+        var on = i === activeIndex;
+        items[i].classList.toggle("active", on);
+        items[i].setAttribute("aria-selected", String(on));
+      }
+      items[activeIndex].scrollIntoView({ block: "nearest" });
+    }
+
+    var timer = null;
+    $q.addEventListener("input", function () {
+      clearTimeout(timer);
+      var v = $q.value;
+      timer = setTimeout(function () { doSearch(v); }, 70);
+    });
+    $q.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); moveActive(1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); moveActive(-1); }
+      else if (e.key === "Enter") {
+        e.preventDefault();
+        var items = $res.querySelectorAll(".res-item");
+        var idx = activeIndex >= 0 ? activeIndex : 0;
+        if (items[idx]) {
+          var m = currentList[Number(items[idx].getAttribute("data-idx"))];
+          if (m) openMaterial(m, true);
+        }
+      } else if (e.key === "Escape") {
+        $q.value = "";
+        doSearch("");
+        $q.blur();
+      }
+    });
+    $clear.addEventListener("click", function () {
+      $q.value = "";
+      doSearch("");
+      $q.focus();
+    });
+
+    /* ---------- 详情 ---------- */
+    function badge(ded) {
+      if (ded === "是") return '<span class="badge ded">是</span>';
+      if (ded === "否") return '<span class="badge">否</span>';
+      return '<span class="badge">—</span>';
+    }
+
+    function openMaterial(m, fromSearch) {
+      renderDetail(m);
+      $detail.hidden = false;
+      if (fromSearch) {
+        $res.hidden = true;
+        $browse.hidden = true;
+      }
+      try {
+        history.replaceState(null, "", "#m=" + encodeURIComponent(m.n));
+      } catch (err) { /* 忽略 */ }
+      requestAnimationFrame(function () {
+        var top = $detail.getBoundingClientRect().top + window.pageYOffset - 74;
+        window.scrollTo({ top: top, behavior: "smooth" });
+      });
+    }
+
+    function renderDetail(m) {
+      var items = m.it || [];
+      var dedItems = items.filter(function (r) { return r[3] === "是"; });
+      var rejCount = items.filter(function (r) { return r[2] && r[2] !== "—" && r[2] !== "-"; }).length;
+
+      var meta = "";
+      meta += "<div><dt>原料代号</dt><dd>" + esc(m.c || "—") + "</dd></div>";
+      meta += "<div><dt>英文名称</dt><dd>" + esc(m.e || "—") + "</dd></div>";
+      meta += "<div><dt>标准依据</dt><dd>" + esc(m.b || "—") + "</dd></div>";
+      meta += "<div><dt>来源页码</dt><dd>" + esc(m.p || "—") + "</dd></div>";
+      meta += '<div><dt>指标条目</dt><dd class="num">' + items.length + "</dd></div>";
+      meta += '<div><dt>扣款项目</dt><dd class="num">' + dedItems.length + "</dd></div>";
+
+      var sensory = "";
+      if (m.s && m.s.length) {
+        sensory = '<div class="sensory"><div class="lb">感官要求</div>' +
+          m.s.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div>";
+      }
+
+      var rowsAll = items.map(function (r) {
+        return "<tr><td class='c-ind'>" + esc(r[0]) + "</td><td class='c-acc'>" + esc(r[1] || "—") +
+          "</td><td class='c-rej'>" + esc(r[2] || "—") + "</td><td class='c-ded'>" + badge(r[3]) + "</td></tr>";
+      }).join("");
+
+      var rowsDed = dedItems.map(function (r) {
+        return "<tr><td class='c-ind'>" + esc(r[0]) + "</td><td class='c-acc'>" + esc(r[1] || "—") +
+          "</td><td class='c-rej'>" + esc(r[2] || "—") + "</td></tr>";
+      }).join("");
+
+      var dedPanel = '<div class="note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>' +
+        "<span>「扣款＝是」表示该指标纳入合同扣款范围；「否」表示不纳入。具体扣款比例、计算基数与执行方式以采购合同条款为准。</span></div>";
+
+      if (dedItems.length) {
+        dedPanel += '<div class="tbl-wrap"><table class="tbl"><caption>共 ' + dedItems.length + " 项纳入扣款范围的指标</caption>" +
+          "<thead><tr><th scope='col'>指标项目</th><th scope='col'>接收标准</th><th scope='col'>拒收标准</th></tr></thead>" +
+          "<tbody>" + rowsDed + "</tbody></table></div>";
+      } else {
+        dedPanel += '<div class="empty" style="margin:16px"><strong>该原料暂无纳入扣款范围的指标</strong><span>全部指标均标记为「否」或未标注。</span></div>';
+      }
+
+      var dedNote = (m.r || []).filter(function (t) { return t.indexOf("扣款") >= 0; });
+      if (dedNote.length) {
+        dedPanel += '<div class="panel-body"><p class="tip">标准原文中的扣款描述（OCR 摘录，可能存在错行）：</p>' +
+          dedNote.map(function (t) { return '<p class="para raw">' + esc(t) + "</p>"; }).join("") + "</div>";
+      }
+
+      var remarkPanel = '<p class="tip">以下为原始标准文件 OCR 文本，排版可能存在错行或断字，仅作参考。</p>' +
+        m.r.map(function (t) { return '<p class="para raw">' + esc(t) + "</p>"; }).join("");
+
+      var tabDefs = [
+        {
+          label: "接收标准",
+          cnt: items.length,
+          title: "接收标准与拒收标准",
+          html: '<div class="tbl-wrap"><table class="tbl"><caption>接收标准 ' + items.length + " 项 · 拒收标准 " + rejCount +
+            " 项 · 扣款项目 " + dedItems.length + " 项</caption>" +
+            "<thead><tr><th scope='col'>指标项目</th><th scope='col'>接收标准</th><th scope='col'>拒收标准</th><th scope='col'>扣款</th></tr></thead>" +
+            "<tbody>" + rowsAll + "</tbody></table></div>"
+        },
+        { label: "扣款标准", cnt: dedItems.length, title: "合同扣款项目", html: dedPanel }
+      ];
+      if (m.r && m.r.length) {
+        tabDefs.push({ label: "页面备注", cnt: null, title: "页面备注与参考", html: '<div class="panel-body">' + remarkPanel + "</div>" });
+      }
+
+      var tabBtns = "", tabPanels = "";
+      tabDefs.forEach(function (t, i) {
+        var sel = i === 0;
+        tabBtns += '<button class="tab" role="tab" id="tab-' + i + '" aria-controls="panel-' + i + '" aria-selected="' +
+          sel + '" tabindex="' + (sel ? 0 : -1) + '" type="button">' + esc(t.label) +
+          (t.cnt === null ? "" : '<span class="cnt">' + t.cnt + "</span>") + "</button>";
+        tabPanels += '<div class="tabpanel" role="tabpanel" id="panel-' + i + '" aria-labelledby="tab-' + i + '"' +
+          (sel ? "" : " hidden") + ">" + (t.title ? '<h3 class="panel-title">' + esc(t.title) + "</h3>" : "") + t.html + "</div>";
+      });
+
+      $detail.innerHTML =
+        '<article class="detail">' +
+          '<div class="dhead">' +
+            '<button type="button" class="back" id="backBtn">← 返回原料列表</button>' +
+            '<button type="button" class="btn-print" id="printBtn">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>' +
+              "打印" +
+            "</button>" +
+            '<div class="dtitle"><h2>' + esc(m.n) + "</h2>" +
+              (m.c ? '<span class="pill-code">代号 ' + esc(m.c) + "</span>" : "") +
+            "</div>" +
+            (m.e ? '<p class="den">' + esc(m.e) + "</p>" : "") +
+            '<dl class="meta">' + meta + "</dl>" +
+            sensory +
+          "</div>" +
+          '<div class="tabs" role="tablist" aria-label="标准分类">' + tabBtns + "</div>" +
+          tabPanels +
+        "</article>";
+
+      var back = document.getElementById("backBtn");
+      if (back) {
+        back.addEventListener("click", function () {
+          $detail.hidden = true;
+          $detail.innerHTML = "";
+          try { history.replaceState(null, "", location.pathname + location.search); } catch (err) {}
+          if ($q.value.trim()) { $res.hidden = false; } else { $browse.hidden = false; }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      var printBtn = document.getElementById("printBtn");
+      if (printBtn) {
+        printBtn.addEventListener("click", function () {
+          try { window.print(); } catch (err) { /* 忽略 */ }
+        });
+      }
+
+      var tabs = Array.prototype.slice.call($detail.querySelectorAll(".tab"));
+      var panels = Array.prototype.slice.call($detail.querySelectorAll(".tabpanel"));
+      function select(i) {
+        tabs.forEach(function (t, j) {
+          t.setAttribute("aria-selected", String(i === j));
+          t.tabIndex = i === j ? 0 : -1;
+        });
+        panels.forEach(function (p, j) { p.hidden = i !== j; });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener("click", function () { select(i); });
+        t.addEventListener("keydown", function (e) {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          var n = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          tabs[n].focus();
+          select(n);
+        });
+      });
+    }
+
+    /* ---------- 初始化 ---------- */
+    renderBrowse();
+
+    var hash = "";
+    try { hash = decodeURIComponent((location.hash || "").replace(/^#m=/, "")); } catch (err) {}
+    if (hash) {
+      var hit = MATERIALS.filter(function (m) { return m.n === hash; })[0];
+      if (hit) openMaterial(hit, false);
+    }
+  } catch (err) {
+    if (window.console) console.error(err);
+  }
+})();
+</script>
+</body>
+</html>
